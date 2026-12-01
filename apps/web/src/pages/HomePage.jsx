@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { ArrowRight, User, Printer, MessageSquare } from 'lucide-react';
+import { ArrowRight, User, Printer, MessageSquare, Check } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import ImageOptimizer from '../components/ImageOptimizer.jsx';
@@ -118,29 +118,91 @@ const HomePage = () => {
         </section>
 
         <section className="py-24 bg-foreground text-background">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center max-w-2xl mx-auto"
             >
-              <p className="text-sm font-bold uppercase tracking-widest text-background/60 mb-4">Free tool</p>
-              <h2 className="text-background mb-6">Not sure your file will print?</h2>
-              <p className="text-lg text-background/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-                I built a free tool that checks it in 10 seconds — bleed, resolution, color, and fonts — right in your browser. Nothing uploads, nothing to install.
+              <p className="text-sm font-bold uppercase tracking-widest text-background/60 mb-4">
+                A 1OH1 Design product
               </p>
-              <a
-                href="https://willitprint.io"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-background text-foreground px-8 py-4 rounded-lg font-bold text-lg hover:bg-background/90 active:scale-95 transition-all duration-200"
-              >
-                Check my file free
-                <ArrowRight className="w-5 h-5" />
-              </a>
-              <p className="text-sm text-background/60 mt-6">Need it fixed? A flat $49 and I&apos;ll make it press-ready.</p>
+              <h2 className="text-background mb-6">Will It Print?</h2>
+              <p className="text-lg text-background/80 mb-12 leading-relaxed">
+                I built a tool that checks your file in 10 seconds — bleed, resolution, color, and fonts — right in your browser. Nothing uploads, nothing to install.
+              </p>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto"
+            >
+              {[
+                {
+                  name: 'Free',
+                  price: '$0',
+                  cadence: 'to start',
+                  points: ['About 3 checks a month', 'Every check the tool runs', 'No account juggling'],
+                  cta: 'Check your file free',
+                  highlight: false
+                },
+                {
+                  name: 'Pro',
+                  price: '$9',
+                  cadence: 'per month',
+                  points: ['Unlimited checks', 'Everything in Free', 'For anyone sending files weekly'],
+                  cta: 'Get Pro',
+                  highlight: true
+                }
+              ].map((plan) => (
+                <div
+                  key={plan.name}
+                  className={`flex flex-col gap-5 p-8 border-2 ${plan.highlight
+                      ? 'border-background bg-background text-foreground'
+                      : 'border-background/40'
+                    }`}
+                >
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-widest mb-3">{plan.name}</p>
+                    <p className="flex items-baseline gap-2">
+                      <span className="text-5xl font-black tabular-nums">{plan.price}</span>
+                      <span className={plan.highlight ? 'text-muted-foreground' : 'text-background/60'}>
+                        {plan.cadence}
+                      </span>
+                    </p>
+                  </div>
+                  <ul className="flex flex-col gap-3 flex-1 m-0 p-0 list-none">
+                    {plan.points.map((point) => (
+                      <li key={point} className="flex items-start gap-3 text-left">
+                        <Check className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="https://willitprint.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 px-6 py-4 font-bold border-2 transition-all duration-200 active:scale-95 ${plan.highlight
+                        ? 'bg-foreground text-background border-foreground hover:bg-foreground/85'
+                        : 'bg-background text-foreground border-background hover:bg-background/85'
+                      }`}
+                  >
+                    {plan.cta}
+                    <ArrowRight className="w-5 h-5" />
+                  </a>
+                </div>
+              ))}
+            </motion.div>
+
+            <p className="text-sm text-background/60 mt-10 text-center">
+              Rather hand it over? A flat $49 and I&apos;ll make it press-ready for you.
+            </p>
           </div>
         </section>
 
