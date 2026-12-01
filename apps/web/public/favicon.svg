@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 1OH1 Design favicon. Monogram paths exactly as exported from Illustrator
+     (src/assets/brand/1OH1-favicon-original.svg); the only change is a square
+     504x504 canvas with the monogram centred, so browsers do not letterbox it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 504" width="504" height="504">
+  <rect x="0" y="0" width="504" height="504" fill="#fff"/>
+  <g transform="translate(0,72)">
+    <path d="M117.65,91.53v176.94h123.76V91.53H117.65ZM189.38,229.12h-19.69v-98.27h19.69V229.12Z"/>
+    <polygon points="46.1 92.93 46.1 268.47 98.14 268.47 98.14 91.53 46.1 92.93"/>
+    <polygon points="405.86 92.93 405.86 268.47 457.9 268.47 457.9 91.53 405.86 92.93"/>
+    <polygon points="335.36 91.53 335.36 174.48 312.55 174.48 312.55 91.53 260.51 91.53 260.51 268.47 312.55 268.47 312.55 213.8 335.36 213.8 335.36 268.47 387.4 268.47 387.4 91.53 335.36 91.53"/>
+  </g>
+</svg>

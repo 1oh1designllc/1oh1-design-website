@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import Logo from './Logo.jsx';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,11 +39,7 @@ const Header = () => {
             to="/"
             className="hover:opacity-70 transition-opacity duration-200 flex items-center"
           >
-            <img
-              src="https://horizons-cdn.hostinger.com/b9b1140d-d373-4fed-a6f8-3fd0a1345a50/49ca39f292b0b84b34c209bdd7f3297d.png"
-              alt="1OH1 Design LLC"
-              className="h-8 md:h-10 w-auto object-contain dark:invert"
-            />
+            <Logo className="h-8 md:h-10 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -83,11 +80,7 @@ const Header = () => {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <div className="flex flex-col gap-6 mt-8">
                 <div className="mb-2">
-                  <img
-                    src="https://horizons-cdn.hostinger.com/b9b1140d-d373-4fed-a6f8-3fd0a1345a50/49ca39f292b0b84b34c209bdd7f3297d.png"
-                    alt="1OH1 Design LLC"
-                    className="h-8 w-auto object-contain dark:invert"
-                  />
+                  <Logo className="h-8 w-auto" />
                 </div>
                 {navLinks.map((link) => (
                   <Link

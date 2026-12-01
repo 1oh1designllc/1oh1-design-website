@@ -6,6 +6,7 @@ import { ArrowRight, Sparkles, Target, Zap } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import ImageOptimizer from '../components/ImageOptimizer.jsx';
+import Logo from '../components/Logo.jsx';
 
 const HomePage = () => {
   const principles = [
@@ -55,11 +56,7 @@ const HomePage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <img 
-                src="https://horizons-cdn.hostinger.com/b9b1140d-d373-4fed-a6f8-3fd0a1345a50/49ca39f292b0b84b34c209bdd7f3297d.png" 
-                alt="1OH1 Design LLC Logo" 
-                className="h-20 md:h-28 lg:h-36 w-auto mx-auto mb-10 object-contain brightness-0 invert"
-              />
+              <Logo className="h-20 md:h-28 lg:h-36 w-auto mx-auto mb-10 text-white" />
               <h1 className="text-white mb-6">
                 Design that speaks volumes
               </h1>
