@@ -6,6 +6,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import ImageOptimizer from '../components/ImageOptimizer.jsx';
 import Logo from '../components/Logo.jsx';
+import FixExamples from '../components/FixExamples.jsx';
 
 const HomePage = () => {
   const principles = [
@@ -142,6 +143,8 @@ const HomePage = () => {
             </motion.div>
           </div>
         </section>
+
+        <FixExamples />
 
         <section className="py-24 bg-muted">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
