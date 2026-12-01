@@ -1,8 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Target, Zap } from 'lucide-react';
+import { ArrowRight, User, Printer, MessageSquare } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import ImageOptimizer from '../components/ImageOptimizer.jsx';
@@ -11,29 +10,29 @@ import Logo from '../components/Logo.jsx';
 const HomePage = () => {
   const principles = [
     {
-      icon: Sparkles,
-      title: 'Minimalist',
-      description: 'Clean, purposeful design that eliminates the unnecessary and amplifies what matters'
+      icon: User,
+      title: 'You deal with me',
+      description: 'No account manager and no handoff. The person who looks at your file is the person who fixes it.'
     },
     {
-      icon: Target,
-      title: 'Bold',
-      description: 'Confident visual statements that capture attention and communicate with clarity'
+      icon: Printer,
+      title: 'Built for the press',
+      description: 'Bleed, trim, crop marks, CMYK, imposition. The production details that decide whether a job comes back right.'
     },
     {
-      icon: Zap,
-      title: 'Timeless',
-      description: 'Enduring design solutions that transcend trends and remain relevant for years'
+      icon: MessageSquare,
+      title: 'Explained in plain English',
+      description: 'Every fix comes back with a short note on what was wrong, so the same problem does not follow you to the next job.'
     }
   ];
 
   return (
     <>
       <Helmet>
-        <title>1OH1 Design LLC - Graphic Design Excellence</title>
+        <title>1OH1 Design LLC - Print-Ready Graphic Design</title>
         <meta
           name="description"
-          content="Award-winning graphic design studio specializing in minimalist, bold, and timeless brand identities and visual communications."
+          content="Print and graphic design by Jude at 1OH1 Design LLC. A free browser-based print check, flat-price file fixes from $25, and custom design work."
         />
       </Helmet>
 
@@ -58,18 +57,20 @@ const HomePage = () => {
             >
               <Logo className="h-20 md:h-28 lg:h-36 w-auto mx-auto mb-10 text-white" />
               <h1 className="text-white mb-6">
-                Design that speaks volumes
+                Files that print right the first time
               </h1>
               <p className="text-xl md:text-2xl text-white/80 mb-10 max-w-3xl mx-auto leading-relaxed">
-                We craft visual identities and graphic design solutions that are minimalist, bold, and built to last
+                I&apos;m Jude, a print and graphic designer in Connecticut. Send me artwork that didn&apos;t pass, or a project from scratch. Either way it comes back press-ready.
               </p>
-              <Link
-                to="/portfolio"
+              <a
+                href="https://willitprint.io"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-200 active:scale-95 transition-all duration-200"
               >
-                View Portfolio
+                Check your file free
                 <ArrowRight className="w-5 h-5" />
-              </Link>
+              </a>
             </motion.div>
           </div>
         </section>
@@ -83,9 +84,9 @@ const HomePage = () => {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <h2 className="mb-4">Our design philosophy</h2>
+              <h2 className="mb-4">How I work</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Every project begins with a commitment to three core principles that guide our creative process
+                One designer, twenty years of print production, and no mystery about what you are getting back
               </p>
             </motion.div>
 
@@ -137,7 +138,7 @@ const HomePage = () => {
                 Check my file free
                 <ArrowRight className="w-5 h-5" />
               </a>
-              <p className="text-sm text-background/60 mt-6">Need it fixed? I'll make it press-ready for $49.</p>
+              <p className="text-sm text-background/60 mt-6">Need it fixed? A Quick Fix is $25, back within 48 hours.</p>
             </motion.div>
           </div>
         </section>
@@ -150,17 +151,20 @@ const HomePage = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="mb-6">Ready to elevate your brand?</h2>
+              <h2 className="mb-6">Need a file fixed?</h2>
               <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Let's collaborate to create design solutions that resonate with your audience and stand the test of time
+                Most problems are a $25 Quick Fix: bleed, crop marks, RGB to CMYK, resizing, back within 48 hours. Artwork that cannot be fixed by adjusting gets rebuilt as clean vector for $75. Larger projects are quoted. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay.
               </p>
-              <Link
-                to="/about"
+              <a
+                href="mailto:info@1oh1designllc.com?subject=File%20fix"
                 className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-lg font-bold text-lg hover:bg-foreground/80 active:scale-95 transition-all duration-200"
               >
-                Learn More About Us
+                Send my file
                 <ArrowRight className="w-5 h-5" />
-              </Link>
+              </a>
+              <p className="text-sm text-muted-foreground mt-6">
+                Or email <span className="font-semibold">info@1oh1designllc.com</span> directly.
+              </p>
             </motion.div>
           </div>
         </section>
