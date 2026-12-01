@@ -6,8 +6,7 @@ import { Scissors, Palette, Image, Type } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 
-// UNCONFIRMED: the homepage says twenty years, 10+ is on record elsewhere.
-// Both places read from this, so settling it is a one-line change.
+// Confirmed by Jude: 20+ years in printing and copy, starting at FedEx Kinko's.
 const YEARS_IN_PRINT = 20;
 
 const AboutPage = () => {
@@ -77,10 +76,38 @@ const AboutPage = () => {
                 I run 1OH1 Design LLC, a one-person print and graphic design studio in Connecticut. No team, no account managers. If you send a file, I am the one who opens it.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I have spent {YEARS_IN_PRINT} years around print production: bleeds, crop marks, imposition, and the thousand small decisions that sit between a design looking right on a screen and a job coming back right from a press. Most design work stops at the first of those. The second is where the money gets wasted.
+                I started in print behind the counter at FedEx Kinko&apos;s, and I have spent more than {YEARS_IN_PRINT} years in printing and copy since. Hundreds of thousands of files have come across that counter. After a while you can tell which ones are going to be trouble before you even open them.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                That is why I built <a href="https://willitprint.io" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline decoration-2 underline-offset-4 hover:opacity-70 transition-opacity duration-200">Will It Print?</a> — a free checker that catches the common problems in your browser before a printer catches them on your invoice. I also design and run <Link to="/portfolio" className="font-semibold text-foreground underline decoration-2 underline-offset-4 hover:opacity-70 transition-opacity duration-200">ONE ZERO ONE</Link>, my own clothing label, which keeps me honest: I am sending my own files to production every month.
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="py-24 bg-foreground text-background">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex flex-col gap-6"
+            >
+              <p className="text-sm font-bold uppercase tracking-widest text-background/60">
+                The job that stuck with me
+              </p>
+              <p className="text-2xl md:text-3xl font-bold leading-snug text-background">
+                A customer brought in a flyer they had built in Word.
+              </p>
+              <p className="text-lg text-background/80 leading-relaxed">
+                Word is made for text and reports, not artwork, but people use what they have and the design was fine. Four thousand copies, running on our four-color press.
+              </p>
+              <p className="text-lg text-background/80 leading-relaxed">
+                The file was RGB. Commercial presses print CMYK, and the two do not match: colors that glow on a screen come out flatter on paper. I knew that. I did not say anything.
+              </p>
+              <p className="text-lg text-background/80 leading-relaxed">
+                They found out at the counter, looking at four thousand flyers whose colors were not the colors they had approved. I got lucky. The design still worked, and we made it right. But I watched someone&apos;s face drop over something one sentence from me would have prevented.
+              </p>
+              <p className="text-lg text-background/80 leading-relaxed">
+                That is the whole reason <a href="https://willitprint.io" target="_blank" rel="noopener noreferrer" className="font-semibold text-background underline decoration-2 underline-offset-4 hover:opacity-70 transition-opacity duration-200">Will It Print?</a> exists. It asks the question I should have asked, before the press does. These days I am putting that knowledge into tools for the people who need it most: designers starting out, print shops, and anyone sending artwork to a press for the first time. I also design and run <Link to="/portfolio" className="font-semibold text-background underline decoration-2 underline-offset-4 hover:opacity-70 transition-opacity duration-200">ONE ZERO ONE</Link>, my own clothing label, which keeps me honest. I am sending my own files to production every month.
               </p>
             </motion.div>
           </div>
