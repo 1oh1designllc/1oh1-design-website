@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight, User, Printer, MessageSquare, Check } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import ImageOptimizer from '../components/ImageOptimizer.jsx';
 import Logo from '../components/Logo.jsx';
 import FixExamples from '../components/FixExamples.jsx';
 
@@ -41,14 +40,7 @@ const HomePage = () => {
         <Header />
 
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <ImageOptimizer
-              src="https://images.unsplash.com/photo-1672796026880-edc609812fd7"
-              alt="Professional graphic design studio workspace"
-              className="w-full h-full object-cover grayscale opacity-90"
-            />
-            <div className="absolute inset-0 bg-black" />
-          </div>
+          <div className="absolute inset-0 bg-black" />
 
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
