@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import CaseStudy from '../components/CaseStudy.jsx';
+import { asset } from '../lib/asset.js';
 
 const PortfolioPage = () => {
   // Real work only. The six entries that were here (Meridian Coffee Roasters,
@@ -25,32 +26,32 @@ const PortfolioPage = () => {
       link: { href: 'https://onezeroone.store', label: 'onezeroone.store' },
       images: [
         {
-          src: '/work/ozo/wordmark.webp',
+          src: asset('/work/ozo/wordmark.webp'),
           alt: 'ONE ZERO ONE wordmark, three stacked lines in a squared sans',
           caption: 'Wordmark'
         },
         {
-          src: '/work/ozo/monogram.webp',
+          src: asset('/work/ozo/monogram.webp'),
           alt: 'The 101 monogram drawn as four heavy vertical bars',
           caption: 'Monogram'
         },
         {
-          src: '/work/ozo/tee-me-vs-me.webp',
+          src: asset('/work/ozo/tee-me-vs-me.webp'),
           alt: 'Black t-shirt printed with ME VS ME in white, split by red bars',
           caption: 'ME VS ME tee'
         },
         {
-          src: '/work/ozo/sweatshirt-practice.webp',
+          src: asset('/work/ozo/sweatshirt-practice.webp'),
           alt: 'White heavyweight sweatshirt printed with PRACTICE repeated in red',
           caption: 'PRACTICE sweatshirt'
         },
         {
-          src: '/work/ozo/hoodie-monogram.webp',
+          src: asset('/work/ozo/hoodie-monogram.webp'),
           alt: 'Black hoodie with the 101 monogram printed large in white',
           caption: 'Monogram hoodie'
         },
         {
-          src: '/work/ozo/hoodie-detail.webp',
+          src: asset('/work/ozo/hoodie-detail.webp'),
           alt: 'Close view of a black hoodie hood with the wordmark on the shoulder',
           caption: 'Shoulder detail'
         }
