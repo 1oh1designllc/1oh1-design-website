@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import PortfolioCard from '../components/PortfolioCard.jsx';
+import CaseStudy from '../components/CaseStudy.jsx';
 
 const PortfolioPage = () => {
   // Real work only. The six entries that were here (Meridian Coffee Roasters,
@@ -12,16 +12,49 @@ const PortfolioPage = () => {
   // Aura Wellness Studio, Urban Harvest Market) were invented by the Horizons
   // builder, stock photos and all, and have been removed.
   //
-  // `image: null` renders a placeholder. Put artwork in public/work/ and set
-  // the path here. Draft copy below — Jude to confirm wording and year.
+  // Copy below is a draft for Jude to confirm. Artwork is in public/work/ozo/,
+  // resized and converted to WebP from his source PNGs.
   const projects = [
     {
       id: 'one-zero-one',
-      image: null,
       title: 'ONE ZERO ONE',
-      description: 'A boxing-inspired merch label built end to end: the wordmark, the garment graphics, and the storefront it sells from.',
       category: 'Brand and merch',
-      year: null
+      description:
+        'A training-minded clothing label I run myself. I drew the wordmark and the monogram, designed the garment graphics, and set up the store they sell from.',
+      roles: ['Wordmark', 'Monogram', 'Garment graphics', 'Storefront'],
+      link: { href: 'https://onezeroone.store', label: 'onezeroone.store' },
+      images: [
+        {
+          src: '/work/ozo/wordmark.webp',
+          alt: 'ONE ZERO ONE wordmark, three stacked lines in a squared sans',
+          caption: 'Wordmark'
+        },
+        {
+          src: '/work/ozo/monogram.webp',
+          alt: 'The 101 monogram drawn as four heavy vertical bars',
+          caption: 'Monogram'
+        },
+        {
+          src: '/work/ozo/tee-me-vs-me.webp',
+          alt: 'Black t-shirt printed with ME VS ME in white, split by red bars',
+          caption: 'ME VS ME tee'
+        },
+        {
+          src: '/work/ozo/sweatshirt-practice.webp',
+          alt: 'White heavyweight sweatshirt printed with PRACTICE repeated in red',
+          caption: 'PRACTICE sweatshirt'
+        },
+        {
+          src: '/work/ozo/hoodie-monogram.webp',
+          alt: 'Black hoodie with the 101 monogram printed large in white',
+          caption: 'Monogram hoodie'
+        },
+        {
+          src: '/work/ozo/hoodie-detail.webp',
+          alt: 'Close view of a black hoodie hood with the wordmark on the shoulder',
+          caption: 'Shoulder detail'
+        }
+      ]
     }
   ];
 
@@ -52,9 +85,9 @@ const PortfolioPage = () => {
               </p>
             </motion.div>
 
-            <div className="portfolio-grid">
-              {projects.map((project, index) => (
-                <PortfolioCard key={project.id} project={project} index={index} />
+            <div className="flex flex-col gap-20">
+              {projects.map((project) => (
+                <CaseStudy key={project.id} project={project} />
               ))}
             </div>
           </div>

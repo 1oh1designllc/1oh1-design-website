@@ -1,16 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Linkedin, Dribbble } from 'lucide-react';
 import Logo from './Logo.jsx';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const socialLinks = [
-    { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Dribbble, href: 'https://dribbble.com', label: 'Dribbble' }
-  ];
+  // Social icons removed: the Horizons export pointed them at instagram.com,
+  // linkedin.com and dribbble.com, i.e. the sites' own home pages, not Jude's
+  // profiles. Restore once the real URLs are known.
 
   return (
     <footer className="bg-background text-foreground border-t border-border">
@@ -36,7 +33,7 @@ const Footer = () => {
               to="/portfolio"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
             >
-              Portfolio
+              Work
             </Link>
             <Link
               to="/about"
@@ -47,48 +44,31 @@ const Footer = () => {
           </div>
 
           <div className="flex justify-center md:justify-end gap-4">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="p-2 text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg transition-all duration-200"
-                >
-                  <Icon className="w-5 h-5" />
-                </a>
-              );
-            })}
+            <a
+              href="https://willitprint.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+            >
+              Will It Print?
+            </a>
           </div>
         </div>
 
         <div className="mt-8 pt-8 border-t border-border text-center">
           <p className="text-sm font-medium">
             <a
-              href="mailto:hello@1oh1design.com"
+              href="mailto:info@1oh1designllc.com"
               className="text-muted-foreground hover:text-foreground hover:underline transition-all duration-200"
             >
-              hello@1oh1design.com
+              info@1oh1designllc.com
             </a>
           </p>
-          <div className="flex justify-center gap-4 mt-4 text-xs">
-            <Link
-              to="/privacy"
-              className="text-muted-foreground hover:text-foreground hover:underline transition-all duration-200"
-            >
-              Privacy Policy
-            </Link>
-            <span className="text-muted-foreground">·</span>
-            <Link
-              to="/terms"
-              className="text-muted-foreground hover:text-foreground hover:underline transition-all duration-200"
-            >
-              Terms of Service
-            </Link>
-          </div>
+          {/* Privacy Policy and Terms of Use links removed for now: they
+              pointed at /privacy and /terms, which have no route, so both
+              rendered a blank page. Jude's brief requires both before launch —
+              the intake form asks customers to agree to the Terms. Restore
+              these links once the pages exist. */}
         </div>
       </div>
     </footer>
