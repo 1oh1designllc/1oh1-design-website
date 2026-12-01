@@ -16,7 +16,7 @@ const examples = [
   {
     id: 'bleed',
     problem: 'No bleed',
-    tier: 'Quick Fix · $25',
+    tier: 'Fix my file · $49',
     before: null,
     after: null,
     beforeCaption: 'Art stops at the trim line',
@@ -28,7 +28,7 @@ const examples = [
   {
     id: 'lowres',
     problem: 'Low-resolution logo',
-    tier: 'Rebuild · $75',
+    tier: 'Design work · from $75',
     before: null,
     after: null,
     beforeCaption: '72 dpi web logo enlarged to print size',
@@ -40,7 +40,7 @@ const examples = [
   {
     id: 'cmyk',
     problem: 'RGB artwork',
-    tier: 'Quick Fix · $25',
+    tier: 'Fix my file · $49',
     before: null,
     after: null,
     beforeCaption: 'RGB on screen',

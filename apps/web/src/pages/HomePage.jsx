@@ -33,7 +33,7 @@ const HomePage = () => {
         <title>1OH1 Design LLC - Print-Ready Graphic Design</title>
         <meta
           name="description"
-          content="Print and graphic design by Jude at 1OH1 Design LLC. A free browser-based print check, flat-price file fixes from $25, and custom design work."
+          content="Print and graphic design by Jude at 1OH1 Design LLC. A free browser-based print check, a flat $49 file fix, and custom design work."
         />
       </Helmet>
 
@@ -139,7 +139,7 @@ const HomePage = () => {
                 Check my file free
                 <ArrowRight className="w-5 h-5" />
               </a>
-              <p className="text-sm text-background/60 mt-6">Need it fixed? A Quick Fix is $25, back within 48 hours.</p>
+              <p className="text-sm text-background/60 mt-6">Need it fixed? A flat $49 and I&apos;ll make it press-ready.</p>
             </motion.div>
           </div>
         </section>
@@ -156,7 +156,7 @@ const HomePage = () => {
             >
               <h2 className="mb-6">Need a file fixed?</h2>
               <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Most problems are a $25 Quick Fix: bleed, crop marks, RGB to CMYK, resizing, back within 48 hours. Artwork that cannot be fixed by adjusting gets rebuilt as clean vector for $75. Larger projects are quoted. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay.
+                A flat $49: bleed, crop marks, RGB to CMYK, resizing, and a press-ready PDF back with a short note on what was wrong. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay. Need the design work too? Basic design starts at $75, custom projects at $200, and logo work at $450.
               </p>
               <a
                 href="mailto:info@1oh1designllc.com?subject=File%20fix"
