@@ -9,6 +9,10 @@ import Footer from '../components/Footer.jsx';
 // Confirmed by Jude: 20+ years in printing and copy, starting at FedEx Kinko's.
 const YEARS_IN_PRINT = 20;
 
+// Portrait of Jude. Null renders a placeholder slot; set this to the image path
+// once there is a photo worth using, e.g. '/work/jude.jpg'.
+const PORTRAIT = null;
+
 const AboutPage = () => {
   // What actually sinks a print job. Jude's stated expertise is print
   // production and finishing, so these are the real checks rather than the
@@ -64,20 +68,39 @@ const AboutPage = () => {
         <Header />
 
         <section className="py-24">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex flex-col gap-6"
+              className="grid grid-cols-1 lg:grid-cols-[1.8fr_1fr] gap-10 lg:gap-14 items-start"
             >
-              <h1 className="text-foreground">Hi, I&apos;m Jude</h1>
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                I run 1OH1 Design LLC, a one-person print and graphic design studio in Connecticut. No team, no account managers. If you send a file, I am the one who opens it.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                I started in print behind the counter at FedEx Kinko&apos;s, and I have spent more than {YEARS_IN_PRINT} years in printing and copy since. Hundreds of thousands of files have come across that counter. After a while you can tell which ones are going to be trouble before you even open them.
-              </p>
+              <div className="flex flex-col gap-6">
+                <h1 className="text-foreground">Hi, I&apos;m Jude</h1>
+                <p className="text-xl text-muted-foreground leading-relaxed">
+                  I run 1OH1 Design LLC, a one-person print and graphic design studio in Connecticut. No team, no account managers. If you send a file, I am the one who opens it.
+                </p>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  I started in print behind the counter at FedEx Kinko&apos;s, and I have spent more than {YEARS_IN_PRINT} years in printing and copy since: walk-up jobs, rush orders, and whatever a customer happened to walk in with. You stop counting the files after a while. You also start spotting the ones that are going to be trouble before you open them.
+                </p>
+              </div>
+
+              <figure className="m-0">
+                {PORTRAIT ? (
+                  <img
+                    src={PORTRAIT}
+                    alt="Jude, founder of 1OH1 Design LLC"
+                    className="w-full aspect-[4/5] object-cover border-2 border-foreground"
+                  />
+                ) : (
+                  <div className="w-full aspect-[4/5] border-2 border-dashed border-muted-foreground/40 bg-muted flex flex-col items-center justify-center gap-2 text-center px-4">
+                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                      Portrait
+                    </span>
+                    <span className="text-xs text-muted-foreground/70">Placeholder</span>
+                  </div>
+                )}
+              </figure>
             </motion.div>
           </div>
         </section>
