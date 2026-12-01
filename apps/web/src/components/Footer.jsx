@@ -30,6 +30,12 @@ const Footer = () => {
               Home
             </Link>
             <Link
+              to="/fix-my-file"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+            >
+              Fix my file
+            </Link>
+            <Link
               to="/portfolio"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
             >

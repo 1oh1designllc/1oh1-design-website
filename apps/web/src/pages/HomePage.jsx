@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, User, Printer, MessageSquare, Check } from 'lucide-react';
 import Header from '../components/Header.jsx';
@@ -212,13 +213,13 @@ const HomePage = () => {
               <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
                 A flat $49: bleed, crop marks, RGB to CMYK, resizing, and a press-ready PDF back with a short note on what was wrong. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay. Need the design work too? Basic design starts at $75, custom projects at $200, and logo work at $450.
               </p>
-              <a
-                href="mailto:info@1oh1designllc.com?subject=File%20fix"
+              <Link
+                to="/fix-my-file"
                 className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-lg font-bold text-lg hover:bg-foreground/80 active:scale-95 transition-all duration-200"
               >
                 Send my file
                 <ArrowRight className="w-5 h-5" />
-              </a>
+              </Link>
               <p className="text-sm text-muted-foreground mt-6">
                 Or email <span className="font-semibold">info@1oh1designllc.com</span> directly.
               </p>

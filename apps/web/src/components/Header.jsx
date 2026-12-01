@@ -20,6 +20,7 @@ const Header = () => {
 
   const navLinks = [
     { path: '/', label: 'Home' },
+    { path: '/fix-my-file', label: 'Fix my file' },
     { path: '/portfolio', label: 'Work' },
     { path: '/about', label: 'About' }
   ];

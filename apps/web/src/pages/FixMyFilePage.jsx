@@ -1,0 +1,323 @@
+import React, { useState } from 'react';
+import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Check, ShieldCheck, Trash2, MessageSquare, User } from 'lucide-react';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+
+/**
+ * The money page: where the Will It Print? "needs help" CTA should land.
+ *
+ * SET THIS. Create a form at formspree.io (Jude already uses Formspree on
+ * onezeroone.store) and paste its endpoint, e.g. 'https://formspree.io/f/abcd1234'.
+ * While it is empty the form still works: submitting opens a prefilled email
+ * instead, so the page is usable from day one and gets better when the
+ * endpoint is set. Nothing else needs changing.
+ */
+const FORM_ENDPOINT = '';
+
+const CONTACT_EMAIL = 'info@1oh1designllc.com';
+
+const steps = [
+  { number: '01', title: 'Send the file', description: 'Fill in the form below with a link to your artwork and what you are printing.' },
+  { number: '02', title: 'I confirm the price', description: 'I open it, find what is wrong, and email you back what it costs. Usually the flat $49.' },
+  { number: '03', title: 'Get a print-ready PDF', description: 'Pay the Stripe link, and the fixed file comes back with a short note on what was wrong.' }
+];
+
+const trust = [
+  { icon: ShieldCheck, title: 'No fix, no pay', description: 'If I cannot make your file print-ready for the size and printer specs you gave me, you do not pay.' },
+  { icon: User, title: 'You deal with me', description: 'One designer, 20 years in print. The person who opens your file is the person who fixes it.' },
+  { icon: MessageSquare, title: 'Told in plain English', description: 'Every fix comes back with a note on what was wrong, so it does not happen to your next job.' },
+  { icon: Trash2, title: 'Files deleted in 30 days', description: 'Your artwork is removed 30 days after the job is finished. Keep your own copy.' }
+];
+
+const BLANK = {
+  name: '', email: '', fileLink: '', printing: '', size: '',
+  quantity: '', printer: '', deadline: '', notes: ''
+};
+
+const FixMyFilePage = () => {
+  const reduceMotion = useReducedMotion();
+  const [form, setForm] = useState(BLANK);
+  const [agreed, setAgreed] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+
+  const update = (field) => (event) => setForm({ ...form, [field]: event.target.value });
+
+  const asText = () =>
+    [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `File link: ${form.fileLink || '(will email the file separately)'}`,
+      `Printing: ${form.printing}`,
+      `Size: ${form.size}`,
+      `Quantity: ${form.quantity}`,
+      `Printer: ${form.printer || '(not known)'}`,
+      `Deadline: ${form.deadline || '(none given)'}`,
+      '',
+      'Notes:',
+      form.notes || '(none)',
+      '',
+      'Agreed to the Terms of Use, including the refund and problem-reporting policy.'
+    ].join('\n');
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!agreed || status === 'sending') return;
+
+    // No endpoint configured yet: hand the answers to the customer's mail
+    // client rather than silently dropping them.
+    if (!FORM_ENDPOINT) {
+      const subject = encodeURIComponent(`Fix my file — ${form.printing || 'print job'}`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(asText())}`;
+      setStatus('sent');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...form, agreedToTerms: true })
+      });
+      if (!response.ok) throw new Error(`Form responded ${response.status}`);
+      setStatus('sent');
+      setForm(BLANK);
+      setAgreed(false);
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const field = 'w-full border-2 border-foreground bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-4 focus:ring-foreground/20';
+  const label = 'flex flex-col gap-2 text-sm font-bold uppercase tracking-widest';
+  const optional = <span className="font-normal normal-case tracking-normal text-muted-foreground"> — optional</span>;
+
+  // CMYK plates sliding into register, the treatment approved from the mockup.
+  const plate = (axis, distance) =>
+    reduceMotion ? {} : { initial: { [axis]: distance }, animate: { [axis]: 0 }, transition: { duration: 1.4, ease: 'easeOut' } };
+
+  return (
+    <>
+      <Helmet>
+        <title>Fix My File - 1OH1 Design LLC</title>
+        <meta
+          name="description"
+          content="Send print artwork that did not pass and get it back press-ready for a flat $49, with a plain-English note on what was wrong."
+        />
+      </Helmet>
+
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+
+        <section className="py-24 bg-background overflow-hidden">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-8 max-w-3xl">
+              <h1 className="grid text-foreground">
+                <motion.span {...plate('x', -26)} className="col-start-1 row-start-1 text-[#00AEEF] mix-blend-multiply" aria-hidden="true">
+                  Your file didn&apos;t pass. Let&apos;s fix it.
+                </motion.span>
+                <motion.span {...plate('x', 22)} className="col-start-1 row-start-1 text-[#EC008C] mix-blend-multiply" aria-hidden="true">
+                  Your file didn&apos;t pass. Let&apos;s fix it.
+                </motion.span>
+                <motion.span {...plate('y', 20)} className="col-start-1 row-start-1 text-[#FFF200] mix-blend-multiply" aria-hidden="true">
+                  Your file didn&apos;t pass. Let&apos;s fix it.
+                </motion.span>
+                <motion.span
+                  initial={reduceMotion ? {} : { opacity: 0 }}
+                  animate={reduceMotion ? {} : { opacity: 1 }}
+                  transition={{ duration: 1.4, ease: 'easeOut' }}
+                  className="col-start-1 row-start-1"
+                >
+                  Your file didn&apos;t pass. Let&apos;s fix it.
+                </motion.span>
+              </h1>
+
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                Send it over. A working print designer will get it print-ready, with a plain-English note on what was wrong.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="#send"
+                  className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 font-bold text-lg hover:bg-foreground/85 active:scale-95 transition-all duration-200"
+                >
+                  Send my file
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                </a>
+                <p className="text-muted-foreground">
+                  Flat <strong className="text-foreground">$49</strong>, and you see the price before anything starts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-muted">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {steps.map((step) => (
+                <div key={step.number} className="flex flex-col gap-3 border-t-2 border-foreground pt-5">
+                  <span className="text-5xl font-black tabular-nums">{step.number}</span>
+                  <h2 className="text-xl font-bold">{step.title}</h2>
+                  <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-background">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {trust.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="flex gap-4 border-2 border-foreground p-6">
+                    <Icon className="w-6 h-6 shrink-0 mt-1" aria-hidden="true" />
+                    <div>
+                      <h2 className="text-lg font-bold mb-1">{item.title}</h2>
+                      <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="text-muted-foreground max-w-3xl">
+              Artwork that cannot be fixed by adjusting — a low-resolution logo, say — needs redrawing, which is
+              design work rather than a fix. That starts at $75 and I will tell you before I start, not after.
+            </p>
+          </div>
+        </section>
+
+        <section id="send" className="py-24 bg-muted scroll-mt-24">
+          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-3">Send my file</h2>
+            <p className="text-muted-foreground mb-10">
+              The more you tell me, the better the quote. If you are unsure of anything, leave it blank and say so in the notes.
+            </p>
+
+            {status === 'sent' ? (
+              <div className="border-2 border-foreground bg-background p-8 flex flex-col gap-3" role="status">
+                <Check className="w-8 h-8" aria-hidden="true" />
+                <h3 className="text-xl font-bold">
+                  {FORM_ENDPOINT ? 'Got it.' : 'Your email is ready to send.'}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {FORM_ENDPOINT
+                    ? `I will look at your file and email you back with the price. If you have not heard from me, check your spam folder, then email ${CONTACT_EMAIL} directly.`
+                    : `Your mail app should have opened with the details filled in. Attach your file and send it. If nothing opened, email ${CONTACT_EMAIL} directly.`}
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate={false}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <label className={label} htmlFor="name">
+                    Your name
+                    <input id="name" className={field} value={form.name} onChange={update('name')} required autoComplete="name" />
+                  </label>
+                  <label className={label} htmlFor="email">
+                    Email
+                    <input id="email" type="email" className={field} value={form.email} onChange={update('email')} required autoComplete="email" />
+                  </label>
+                </div>
+
+                <label className={label} htmlFor="fileLink">
+                  Link to your file{optional}
+                  <input
+                    id="fileLink"
+                    className={field}
+                    value={form.fileLink}
+                    onChange={update('fileLink')}
+                    placeholder="Google Drive, Dropbox or WeTransfer"
+                  />
+                  <span className="font-normal normal-case tracking-normal text-sm text-muted-foreground">
+                    No link? Leave it blank and email the file to {CONTACT_EMAIL} after you send this.
+                  </span>
+                </label>
+
+                <label className={label} htmlFor="printing">
+                  What are you printing?
+                  <input id="printing" className={field} value={form.printing} onChange={update('printing')} required placeholder="Flyers, business cards, a poster" />
+                </label>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <label className={label} htmlFor="size">
+                    Finished size
+                    <input id="size" className={field} value={form.size} onChange={update('size')} required placeholder={'5 x 7 in'} />
+                  </label>
+                  <label className={label} htmlFor="quantity">
+                    Quantity
+                    <input id="quantity" className={field} value={form.quantity} onChange={update('quantity')} required placeholder="500" />
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <label className={label} htmlFor="printer">
+                    Who is printing it?{optional}
+                    <input id="printer" className={field} value={form.printer} onChange={update('printer')} placeholder="Printer name, or their spec sheet" />
+                  </label>
+                  <label className={label} htmlFor="deadline">
+                    Deadline{optional}
+                    <input id="deadline" type="date" className={field} value={form.deadline} onChange={update('deadline')} />
+                  </label>
+                </div>
+
+                <label className={label} htmlFor="notes">
+                  Anything else{optional}
+                  <textarea id="notes" rows={4} className={field} value={form.notes} onChange={update('notes')} placeholder="What the print check flagged, what your printer told you, anything you are unsure about" />
+                </label>
+
+                <div className="border-2 border-foreground bg-background p-5 flex flex-col gap-4">
+                  <ul className="flex flex-col gap-1.5 m-0 p-0 list-none text-sm text-muted-foreground leading-relaxed">
+                    <li>You pay nothing until you have seen the price and approved it.</li>
+                    <li>If I cannot make it print-ready for your specs, you do not pay at all.</li>
+                    <li>Tell me within 7 days if something is wrong, and your file is deleted after 30.</li>
+                  </ul>
+                  <label htmlFor="agree" className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      id="agree"
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(event) => setAgreed(event.target.checked)}
+                      required
+                      className="mt-1 w-5 h-5 shrink-0 accent-black"
+                    />
+                    <span className="text-sm leading-relaxed">
+                      I have read and agree to the{' '}
+                      <Link to="/terms" className="font-semibold text-foreground underline decoration-2 underline-offset-4">
+                        Terms of Use
+                      </Link>
+                      , including the refund and problem-reporting policy.
+                    </span>
+                  </label>
+                </div>
+
+                {status === 'error' && (
+                  <p role="alert" className="border-2 border-[#EC008C] p-4 text-foreground">
+                    That did not send. Please try again, or email {CONTACT_EMAIL} directly so your job is not stuck here.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={!agreed || status === 'sending'}
+                  className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-8 py-4 font-bold text-lg hover:bg-foreground/85 active:scale-95 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+                >
+                  {status === 'sending' ? 'Sending…' : 'Send my file'}
+                  {status !== 'sending' && <ArrowRight className="w-5 h-5" aria-hidden="true" />}
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    </>
+  );
+};
+
+export default FixMyFilePage;

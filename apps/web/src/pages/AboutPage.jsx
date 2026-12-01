@@ -231,12 +231,15 @@ const AboutPage = () => {
               <p className="text-lg text-muted-foreground mb-8">
                 A flat $49 and I&apos;ll make it press-ready. Starting something bigger? Tell me what you are printing and I&apos;ll quote it.
               </p>
-              <a
-                href="mailto:info@1oh1designllc.com"
+              <Link
+                to="/fix-my-file"
                 className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 font-bold text-lg hover:bg-foreground/80 active:scale-95 transition-all duration-200"
               >
-                info@1oh1designllc.com
-              </a>
+                Send my file
+              </Link>
+              <p className="text-sm text-muted-foreground mt-6">
+                Or email <span className="font-semibold">info@1oh1designllc.com</span> directly.
+              </p>
             </motion.div>
           </div>
         </section>

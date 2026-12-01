@@ -17,8 +17,16 @@
       Must be added to the Privacy Policy when they go live: the MailerLite
       newsletter, and analytics of any kind. The site runs neither today and
       the policy says so.
-- [ ] **"Fix my file" page and intake form.** Does not exist yet. Every
-      "Send my file" button is a mailto in the meantime.
+- [ ] **Formspree endpoint for the intake form.** The /fix-my-file page is
+      built and the form works, but FORM_ENDPOINT at the top of
+      src/pages/FixMyFilePage.jsx is empty. Until it is set, submitting opens
+      a prefilled email instead of delivering to an inbox. Create a form at
+      formspree.io (Jude already uses it on onezeroone.store) and paste the
+      endpoint — nothing else needs changing. Test a real submission before
+      launch.
+- [ ] **Point the Will It Print? failure CTA at /fix-my-file.** That lives in
+      the willitprint.io app, not this repo, so it has to be changed there.
+      Without it the funnel does not actually connect.
 - [ ] **Real social URLs**, or leave them off. The export pointed the Instagram,
       LinkedIn and Dribbble icons at those sites' home pages rather than Jude's
       profiles, so the icons are gone for now. There is a ONE ZERO ONE Instagram
