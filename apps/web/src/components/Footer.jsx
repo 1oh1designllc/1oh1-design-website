@@ -64,11 +64,21 @@ const Footer = () => {
               info@1oh1designllc.com
             </a>
           </p>
-          {/* Privacy Policy and Terms of Use links removed for now: they
-              pointed at /privacy and /terms, which have no route, so both
-              rendered a blank page. Jude's brief requires both before launch —
-              the intake form asks customers to agree to the Terms. Restore
-              these links once the pages exist. */}
+          <div className="flex justify-center gap-4 mt-4 text-xs">
+            <Link
+              to="/privacy"
+              className="text-muted-foreground hover:text-foreground hover:underline transition-all duration-200"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-muted-foreground">·</span>
+            <Link
+              to="/terms"
+              className="text-muted-foreground hover:text-foreground hover:underline transition-all duration-200"
+            >
+              Terms of Use
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

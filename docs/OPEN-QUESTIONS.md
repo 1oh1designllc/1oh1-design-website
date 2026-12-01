@@ -1,12 +1,22 @@
 # Open Questions
 
 ## Blocking launch
-- [ ] **Privacy Policy and Terms of Use pages.** Both were linked in the footer
-      at /privacy and /terms, neither of which has a route, so both rendered a
-      blank page. Links removed until the pages exist. The brief requires them,
-      and the intake form asks customers to tick that they agree to the Terms,
-      so the Terms must state the refund and 7-day problem-reporting policy.
-      Worth a lawyer's eye on the refund wording and the guarantee.
+- [ ] **Legal review of /privacy and /terms.** Both pages are now written and
+      live in the repo, drafted from Jude's own stated terms. They have NOT
+      been reviewed by a lawyer. Jude is arranging that. Hardest parts to get
+      right, worth pointing a reviewer at directly:
+      - the no-fix-no-pay guarantee, and what "print-ready" commits him to
+      - the liability cap at the job price, against the cost of a print run
+      - the Will It Print? disclaimer: a tool that answers "will it print?"
+        and is wrong is the obvious claim risk
+      - whether a Connecticut single-member LLC needs anything else stated
+      Free review options looked up: UConn Law's Transactional Law Clinic and
+      its IP & Entrepreneurship Clinic (both free, Connecticut businesses,
+      eligibility screening), and the Connecticut Bar Association's free
+      30-minute Zoom advice clinics.
+      Must be added to the Privacy Policy when they go live: the MailerLite
+      newsletter, and analytics of any kind. The site runs neither today and
+      the policy says so.
 - [ ] **"Fix my file" page and intake form.** Does not exist yet. Every
       "Send my file" button is a mailto in the meantime.
 - [ ] **Real social URLs**, or leave them off. The export pointed the Instagram,

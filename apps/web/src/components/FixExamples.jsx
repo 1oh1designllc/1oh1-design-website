@@ -46,7 +46,7 @@ const examples = [
     beforeCaption: 'RGB on screen',
     afterCaption: 'Converted to CMYK, closer to what the press gives you',
     explanation:
-      'Screens light pixels up; ink sits on paper. The brightest screen colours have no ink equivalent, so an untouched RGB file comes back duller than it looked.',
+      'Screens light pixels up; ink sits on paper. The brightest screen colors have no ink equivalent, so an untouched RGB file comes back duller than it looked.',
     note: 'Shown as a simulation. You are reading this on an RGB screen, so no image can show a true CMYK result.'
   }
 ];

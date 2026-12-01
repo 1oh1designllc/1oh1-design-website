@@ -1,13 +1,13 @@
 import React from 'react';
 
 /**
- * 1OH1 Design lockup, drawn inline so it can take its colour from CSS.
+ * 1OH1 Design lockup, drawn inline so it can take its color from CSS.
  *
  * Paths are exactly as exported from Illustrator — see
  * src/assets/brand/1OH1-lockup-white.svg and 1OH1-lockup-black.svg, which share
  * identical geometry and differ only in fill. Rendering once with
  * fill="currentColor" replaces the old dark:invert / brightness-0 invert filters:
- * the logo simply follows the surrounding text colour.
+ * the logo simply follows the surrounding text color.
  *
  * The viewBox is cropped to the artwork bounds rather than the 504x504 export
  * canvas, so Tailwind height utilities (h-8, h-36) size the mark itself.
