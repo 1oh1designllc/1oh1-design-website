@@ -19,3 +19,6 @@ playwright-report/
 test-results/
 coverage/
 *.log
+
+# Regenerated on every build by tools/generate-llms.js
+apps/web/public/llms.txt
