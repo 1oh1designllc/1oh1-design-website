@@ -64,7 +64,7 @@ const Header = () => {
               href="https://willitprint.io"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold px-4 py-2 rounded-full bg-foreground text-background hover:opacity-90 transition-opacity duration-200"
+              className="text-sm font-semibold px-4 py-2 bg-foreground text-background hover:opacity-90 transition-opacity duration-200"
             >
               Free Print Check
             </a>
