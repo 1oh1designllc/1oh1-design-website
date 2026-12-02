@@ -73,15 +73,15 @@ const PortfolioPage = () => {
         <Header />
 
         <section className="py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-16"
+              className="max-w-2xl mb-16"
             >
               <h1 className="mb-4 text-foreground">Work</h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground">
                 Projects I built and shipped myself. For what a file fix looks like, the before and after examples are on the <Link to="/" className="underline decoration-2 underline-offset-4">home page</Link>.
               </p>
             </motion.div>

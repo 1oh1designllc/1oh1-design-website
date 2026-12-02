@@ -40,51 +40,60 @@ const HomePage = () => {
       <div className="min-h-screen flex flex-col bg-background">
         <Header />
 
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <section className="relative overflow-hidden py-28 md:py-36">
           <div className="absolute inset-0 bg-black" />
 
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
+              className="flex flex-col items-start gap-8 max-w-3xl"
             >
-              <Logo className="h-20 md:h-28 lg:h-36 w-auto mx-auto mb-10 text-white" />
-              <h1 className="text-white mb-6">
+              <Logo className="h-16 md:h-20 w-auto text-white" />
+              <h1 className="text-white">
                 Files that print right the first time
               </h1>
-              <p className="text-xl md:text-2xl text-white/80 mb-10 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-2xl text-white/80 leading-relaxed">
                 I&apos;m Jude, a print and graphic designer in Connecticut. Send me artwork that didn&apos;t pass, or a project from scratch. Either way it comes back press-ready.
               </p>
-              <a
-                href="https://willitprint.io"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-200 active:scale-95 transition-all duration-200"
-              >
-                Check your file free
-                <ArrowRight className="w-5 h-5" />
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://willitprint.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 font-bold text-lg hover:bg-gray-200 active:scale-95 transition-all duration-200"
+                >
+                  Check your file free
+                  <ArrowRight className="w-5 h-5" />
+                </a>
+                <Link
+                  to="/fix-my-file"
+                  className="inline-flex items-center gap-2 border-2 border-white text-white px-8 py-4 font-bold text-lg hover:bg-white hover:text-black active:scale-95 transition-all duration-200"
+                >
+                  Send my file
+                </Link>
+              </div>
             </motion.div>
           </div>
         </section>
 
         <section className="py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-16"
+              className="max-w-2xl mb-16"
             >
               <h2 className="mb-4">How I work</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground">
                 One designer, twenty years of print production, and no mystery about what you are getting back
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {principles.map((principle, index) => {
                 const Icon = principle.icon;
                 return (
@@ -94,12 +103,12 @@ const HomePage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="text-center"
+                    className="bg-card p-8 border-2 border-foreground"
                   >
-                    <div className="inline-flex items-center justify-center w-16 h-16 bg-muted rounded-2xl mb-6">
-                      <Icon className="w-8 h-8 text-foreground" />
+                    <div className="inline-flex items-center justify-center w-12 h-12 bg-muted mb-4">
+                      <Icon className="w-6 h-6 text-foreground" aria-hidden="true" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-3">{principle.title}</h3>
+                    <h3 className="text-xl font-bold mb-3">{principle.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">
                       {principle.description}
                     </p>
@@ -202,20 +211,21 @@ const HomePage = () => {
         <FixExamples />
 
         <section className="py-24 bg-muted">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="max-w-3xl"
             >
               <h2 className="mb-6">Need a file fixed?</h2>
-              <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground mb-10">
                 A flat $49: bleed, crop marks, RGB to CMYK, resizing, and a press-ready PDF back with a short note on what was wrong. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay. Need the design work too? Basic design starts at $75, custom projects at $200, and logo work at $450.
               </p>
               <Link
                 to="/fix-my-file"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-lg font-bold text-lg hover:bg-foreground/80 active:scale-95 transition-all duration-200"
+                className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 font-bold text-lg hover:bg-foreground/85 active:scale-95 transition-all duration-200"
               >
                 Send my file
                 <ArrowRight className="w-5 h-5" />

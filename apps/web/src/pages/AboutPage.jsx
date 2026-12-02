@@ -106,13 +106,13 @@ const AboutPage = () => {
         </section>
 
         <section className="py-24 bg-foreground text-background">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="flex flex-col gap-6"
+              className="flex flex-col gap-6 max-w-3xl"
             >
               <p className="text-sm font-bold uppercase tracking-widest text-background/60">
                 The job that stuck with me
@@ -137,7 +137,7 @@ const AboutPage = () => {
         </section>
 
         <section className="py-24 bg-muted">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -176,7 +176,7 @@ const AboutPage = () => {
         </section>
 
         <section className="py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -220,12 +220,13 @@ const AboutPage = () => {
         </section>
 
         <section className="py-24 bg-muted">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="max-w-3xl"
             >
               <h2 className="mb-6 text-foreground">Send me a file</h2>
               <p className="text-lg text-muted-foreground mb-8">

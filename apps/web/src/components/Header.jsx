@@ -72,7 +72,7 @@ const Header = () => {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
               <button
-                className="p-2 hover:bg-muted rounded-lg transition-colors duration-200"
+                className="p-2 hover:bg-muted transition-colors duration-200"
                 aria-label="Toggle menu"
               >
                 <Menu className="w-6 h-6" />
