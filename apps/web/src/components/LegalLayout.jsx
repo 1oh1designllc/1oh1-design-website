@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import InkRule from './InkRule.jsx';
 
 /**
  * Shared shell for the Privacy Policy and Terms of Use.
@@ -46,11 +47,14 @@ const LegalLayout = ({ title, description, lastUpdated, children }) => (
             transition={{ duration: 0.6 }}
             className="flex flex-col gap-10 max-w-3xl"
           >
-            <header className="flex flex-col gap-3 border-b-2 border-foreground pb-6">
+            <header className="flex flex-col gap-3">
               <h1 className="text-foreground">{title}</h1>
               <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
                 Last updated {lastUpdated}
               </p>
+              {/* The only colour on a legal page. These are read end to end,
+                  so anything louder would get in the way. */}
+              <InkRule className="h-1 mt-3" />
             </header>
 
             {children}

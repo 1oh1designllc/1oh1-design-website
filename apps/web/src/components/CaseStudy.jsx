@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import ImageOptimizer from './ImageOptimizer.jsx';
+import InkRule from './InkRule.jsx';
 
 /**
  * One project, told with its artwork rather than a link out.
@@ -16,8 +17,13 @@ const CaseStudy = ({ project }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className="border-t-2 border-foreground pt-10"
+    className="flex flex-col gap-10"
   >
+    {/* Ink rule instead of a plain divider. Deliberately the only colour on
+        this page: the work itself carries colour, and chrome around it would
+        compete with the garments. */}
+    <InkRule className="h-1" />
+
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
       <header className="flex flex-col gap-4">
         <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
