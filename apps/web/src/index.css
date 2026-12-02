@@ -143,3 +143,25 @@
     transform: scale(1.05);
   }
 }
+/* Mobile Safari sizes input[type=date] from its own date fields and ignores
+   width:100% below that intrinsic width. Measured on an iPhone, the deadline
+   field on /fix-my-file sat 20px past the right edge, which made the whole
+   document 20px wider than the screen and let the page drag sideways.
+   Dropping the native appearance removes that intrinsic floor. The iOS date
+   picker still opens on tap; only WebKit's own chrome goes. */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  min-width: 0;
+}
+
+/* The clear/spinner buttons carry their own width on some WebKit builds. */
+input[type="date"]::-webkit-clear-button,
+input[type="date"]::-webkit-inner-spin-button {
+  display: none;
+}

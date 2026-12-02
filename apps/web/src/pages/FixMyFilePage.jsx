@@ -112,10 +112,20 @@ const FixMyFilePage = () => {
   // iOS Safari zooms the page on focus. Once it zooms, the whole page can be
   // panned sideways. font-normal / normal-case / tracking-normal stop typed
   // text inheriting the label's bold, uppercase, wide-tracked treatment.
-  const field = 'w-full border-2 border-foreground bg-background px-4 py-3 text-base font-normal normal-case tracking-normal text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-4 focus:ring-foreground/20';
-  // min-w-0 lets these shrink inside the two-column grids. Grid items default
-  // to min-width:auto and will not go below their content's minimum, and
-  // Safari gives input[type=date] a chunky intrinsic width.
+  // min-w-0 and max-w-full are load-bearing on mobile Safari, not styling.
+  // Measured on an iPhone: input[type=date] rendered 20px wider than the
+  // screen, which made the whole document 20px over and let the page be
+  // dragged sideways. Safari sizes that control from its own date fields and
+  // will not take it below that intrinsic width from w-full alone.
+  //
+  // text-base is load-bearing too. Tailwind's preflight sets font-size:100%
+  // on form controls, so without it every input inherited the label's text-sm
+  // and rendered at 14px — under the 16px threshold at which iOS Safari zooms
+  // the page on focus. font-normal / normal-case / tracking-normal stop typed
+  // text inheriting the label's bold, uppercase, wide-tracked treatment.
+  const field = 'block w-full min-w-0 max-w-full border-2 border-foreground bg-background px-4 py-3 text-base font-normal normal-case tracking-normal text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-4 focus:ring-foreground/20';
+  // Grid items default to min-width:auto and will not go below their
+  // content's minimum, so the columns need min-w-0 as well as the fields.
   const label = 'flex flex-col gap-2 min-w-0 text-sm font-bold uppercase tracking-widest';
   const optional = <span className="font-normal normal-case tracking-normal text-muted-foreground"> — optional</span>;
 
