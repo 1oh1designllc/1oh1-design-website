@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -31,6 +31,21 @@ const trust = [
   { icon: MessageSquare, title: 'Told in plain English', description: 'Every fix comes back with a note on what was wrong, so it does not happen to your next job.' },
   { icon: Trash2, title: 'Files deleted in 30 days', description: 'Your artwork is removed 30 days after the job is finished. Keep your own copy.' }
 ];
+
+const TRAVEL_MAX = 24;
+
+// Horizontal plate travel, and whether this is a phone. Travel is capped to
+// the container's side gutter (px-4 / sm:px-6 / lg:px-8) so the h1's negative
+// margin can never reach past the screen edge, and is zero below 640px.
+const measureHero = () => {
+  const w = typeof window === 'undefined' ? 1280 : window.innerWidth;
+  const narrow = w < 640;
+  const gutter = narrow ? 16 : w < 1024 ? 24 : 32;
+  return {
+    narrow,
+    travel: narrow ? 0 : Math.max(6, Math.min(TRAVEL_MAX, gutter, Math.round(w * 0.04)))
+  };
+};
 
 const BLANK = {
   name: '', email: '', fileLink: '', printing: '', size: '',
@@ -105,8 +120,45 @@ const FixMyFilePage = () => {
   const optional = <span className="font-normal normal-case tracking-normal text-muted-foreground"> — optional</span>;
 
   // CMYK plates sliding into register, the treatment approved from the mockup.
-  const plate = (axis, distance) =>
-    reduceMotion ? {} : { initial: { [axis]: distance }, animate: { [axis]: 0 }, transition: { duration: 1.4, ease: 'easeOut' } };
+  //
+  // Phones get NO horizontal travel. Clipping is not dependable here: Safari
+  // composites an element carrying both a blend mode and a transform onto its
+  // own layer, and such a layer can escape an ancestor's clip, widening the
+  // document so the whole page drags sideways. Jude hit exactly that, at the
+  // top of this page, with zoom ruled out, through two attempts at containing
+  // it. Below 640px the plates slip vertically instead. Misregistration reads
+  // the same either way, and a vertical slip cannot produce sideways drag.
+  //
+  // Wider screens keep the horizontal slip, where it measures safely inside
+  // the viewport: the h1 pads itself by the travel distance so the plates move
+  // through space it already occupies, with the padding cancelled by an equal
+  // negative margin so the headline still aligns with the paragraph below.
+  // Travel is capped to the container gutter (px-4 / sm:px-6 / lg:px-8) so
+  // that negative margin can never push past the screen edge.
+  // Measured in the initial state, not in an effect. Framer Motion captures
+  // `initial` on the very first render, so computing this afterwards left the
+  // first frame using the desktop offset — a phone still got one frame of
+  // 24px horizontal slip, which is the whole bug.
+  const [{ travel, narrow }, setMetrics] = useState(measureHero);
+  useEffect(() => {
+    const onResize = () => setMetrics(measureHero());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // ratio is each plate's share of the travel, so no plate exceeds the
+  // padding. On a phone every plate is redirected to the y axis, where
+  // `narrowY` gives the three distinct offsets so they stay legible as
+  // separate inks rather than landing on top of each other.
+  const plate = (axis, ratio, narrowY) => {
+    if (reduceMotion) return {};
+    const movement = narrow ? { y: narrowY } : { [axis]: Math.round(travel * ratio) };
+    return {
+      initial: movement,
+      animate: { x: 0, y: 0 },
+      transition: { duration: 1.4, ease: 'easeOut' }
+    };
+  };
 
   return (
     <>
@@ -138,14 +190,20 @@ const FixMyFilePage = () => {
                   box that is wider than itself can still be panned by touch,
                   so the hero slid sideways under your finger. Absolute
                   plates cannot affect layout, at any width. */}
-              <h1 className="relative text-foreground" style={{ overflowX: 'clip' }}>
-                <motion.span {...plate('x', -26)} className="absolute inset-0 text-ink-c mix-blend-multiply pointer-events-none" aria-hidden="true">
+              <h1
+                className="relative text-foreground"
+                style={{ paddingInline: travel, marginInline: -travel, overflowX: 'clip' }}
+              >
+                <motion.span {...plate('x', -1, -11)} className="absolute text-ink-c mix-blend-multiply pointer-events-none" aria-hidden="true"
+                  style={{ top: 0, bottom: 0, left: travel, right: travel }}>
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
-                <motion.span {...plate('x', 22)} className="absolute inset-0 text-ink-m mix-blend-multiply pointer-events-none" aria-hidden="true">
+                <motion.span {...plate('x', 0.9, 6)} className="absolute text-ink-m mix-blend-multiply pointer-events-none" aria-hidden="true"
+                  style={{ top: 0, bottom: 0, left: travel, right: travel }}>
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
-                <motion.span {...plate('y', 20)} className="absolute inset-0 text-ink-y mix-blend-multiply pointer-events-none" aria-hidden="true">
+                <motion.span {...plate('y', 0.8, 12)} className="absolute text-ink-y mix-blend-multiply pointer-events-none" aria-hidden="true"
+                  style={{ top: 0, bottom: 0, left: travel, right: travel }}>
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
                 <motion.span
