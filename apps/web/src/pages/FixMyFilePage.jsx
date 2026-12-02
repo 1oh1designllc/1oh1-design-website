@@ -91,8 +91,17 @@ const FixMyFilePage = () => {
     }
   };
 
-  const field = 'w-full border-2 border-foreground bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-4 focus:ring-foreground/20';
-  const label = 'flex flex-col gap-2 text-sm font-bold uppercase tracking-widest';
+  // text-base is load-bearing, not styling. Tailwind's preflight sets
+  // font-size:100% on form controls, so without it every input inherited the
+  // label's text-sm and rendered at 14px — under the 16px threshold at which
+  // iOS Safari zooms the page on focus. Once it zooms, the whole page can be
+  // panned sideways. font-normal / normal-case / tracking-normal stop typed
+  // text inheriting the label's bold, uppercase, wide-tracked treatment.
+  const field = 'w-full border-2 border-foreground bg-background px-4 py-3 text-base font-normal normal-case tracking-normal text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-4 focus:ring-foreground/20';
+  // min-w-0 lets these shrink inside the two-column grids. Grid items default
+  // to min-width:auto and will not go below their content's minimum, and
+  // Safari gives input[type=date] a chunky intrinsic width.
+  const label = 'flex flex-col gap-2 min-w-0 text-sm font-bold uppercase tracking-widest';
   const optional = <span className="font-normal normal-case tracking-normal text-muted-foreground"> — optional</span>;
 
   // CMYK plates sliding into register, the treatment approved from the mockup.
@@ -129,7 +138,7 @@ const FixMyFilePage = () => {
                   box that is wider than itself can still be panned by touch,
                   so the hero slid sideways under your finger. Absolute
                   plates cannot affect layout, at any width. */}
-              <h1 className="relative text-foreground">
+              <h1 className="relative text-foreground" style={{ overflowX: 'clip' }}>
                 <motion.span {...plate('x', -26)} className="absolute inset-0 text-ink-c mix-blend-multiply pointer-events-none" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
