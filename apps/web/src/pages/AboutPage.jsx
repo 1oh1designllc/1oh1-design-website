@@ -20,24 +20,28 @@ const AboutPage = () => {
   const checks = [
     {
       icon: Scissors,
+      tone: 'bg-ink-c',
       title: 'Bleed and trim',
       description:
         'Art has to run past the cut line, and the cut has to land where the printer expects. Get it wrong and every piece in the run carries a white sliver down one edge.'
     },
     {
       icon: Palette,
+      tone: 'bg-ink-m',
       title: 'Color',
       description:
         'Screens emit light, ink sits on paper. RGB files come back duller than they looked, and heavy blacks need the right build or they go muddy and slow to dry.'
     },
     {
       icon: Image,
+      tone: 'bg-ink-y',
       title: 'Resolution',
       description:
         'A logo pulled off a website has no detail to enlarge. Scaling it up cannot invent edges, so it gets redrawn rather than stretched.'
     },
     {
       icon: Type,
+      tone: 'bg-ink-k',
       title: 'Fonts and transparency',
       description:
         'Unembedded fonts get substituted somewhere between your machine and the press. Live transparency and effects can flatten in ways nobody intended.'
@@ -47,6 +51,10 @@ const AboutPage = () => {
   // Jude's real sequence, matching docs/PRICING.md. The old Discovery /
   // Strategy / Design / Refinement steps described an agency that does not
   // exist here.
+  // Decorative rule above each step, cycling the four plates. Conveys nothing
+  // on its own, so no contrast threshold applies.
+  const stepRules = ['border-ink-c', 'border-ink-m', 'border-ink-y', 'border-ink-k'];
+
   const steps = [
     { number: '01', title: 'You send the file', description: 'Through the form, with the size, quantity and printer specs if you have them.' },
     { number: '02', title: 'I look and quote', description: 'I open it, find what is wrong, and email you back what it is and what it costs.' },
@@ -163,8 +171,8 @@ const AboutPage = () => {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="bg-card p-8 border-2 border-foreground"
                   >
-                    <div className="inline-flex items-center justify-center w-12 h-12 bg-muted mb-4">
-                      <Icon className="w-6 h-6 text-foreground" aria-hidden="true" />
+                    <div className={`inline-flex items-center justify-center w-12 h-12 border-2 border-foreground mb-4 ${check.tone}`}>
+                      <Icon className={`w-6 h-6 ${check.tone === 'bg-ink-k' ? 'text-white' : 'text-black'}`} aria-hidden="true" />
                     </div>
                     <h3 className="text-xl font-bold mb-3">{check.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">{check.description}</p>
@@ -198,7 +206,7 @@ const AboutPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex flex-col gap-3 border-t-2 border-foreground pt-5"
+                  className={`flex flex-col gap-3 border-t-4 pt-5 ${stepRules[index % stepRules.length]}`}
                 >
                   <div className="text-5xl font-black tabular-nums">{step.number}</div>
                   <h3 className="text-xl font-bold">{step.title}</h3>

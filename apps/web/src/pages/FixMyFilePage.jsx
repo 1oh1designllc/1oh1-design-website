@@ -116,13 +116,13 @@ const FixMyFilePage = () => {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-8 max-w-3xl">
               <h1 className="grid text-foreground">
-                <motion.span {...plate('x', -26)} className="col-start-1 row-start-1 text-[#00AEEF] mix-blend-multiply" aria-hidden="true">
+                <motion.span {...plate('x', -26)} className="col-start-1 row-start-1 text-ink-c mix-blend-multiply" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
-                <motion.span {...plate('x', 22)} className="col-start-1 row-start-1 text-[#EC008C] mix-blend-multiply" aria-hidden="true">
+                <motion.span {...plate('x', 22)} className="col-start-1 row-start-1 text-ink-m mix-blend-multiply" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
-                <motion.span {...plate('y', 20)} className="col-start-1 row-start-1 text-[#FFF200] mix-blend-multiply" aria-hidden="true">
+                <motion.span {...plate('y', 20)} className="col-start-1 row-start-1 text-ink-y mix-blend-multiply" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
                 <motion.span
@@ -158,8 +158,11 @@ const FixMyFilePage = () => {
         <section className="py-20 bg-muted">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {steps.map((step) => (
-                <div key={step.number} className="flex flex-col gap-3 border-t-2 border-foreground pt-5">
+              {steps.map((step, index) => (
+                <div
+                  key={step.number}
+                  className={`flex flex-col gap-3 border-t-4 pt-5 ${['border-ink-c', 'border-ink-m', 'border-ink-y'][index]}`}
+                >
                   <span className="text-5xl font-black tabular-nums">{step.number}</span>
                   <h2 className="text-xl font-bold">{step.title}</h2>
                   <p className="text-muted-foreground leading-relaxed">{step.description}</p>
@@ -296,7 +299,7 @@ const FixMyFilePage = () => {
                 </div>
 
                 {status === 'error' && (
-                  <p role="alert" className="border-2 border-[#EC008C] p-4 text-foreground">
+                  <p role="alert" className="border-2 border-ink-m p-4 text-foreground">
                     That did not send. Please try again, or email {CONTACT_EMAIL} directly so your job is not stuck here.
                   </p>
                 )}

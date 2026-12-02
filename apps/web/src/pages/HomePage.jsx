@@ -12,16 +12,19 @@ const HomePage = () => {
   const principles = [
     {
       icon: User,
+      tone: 'bg-ink-c',
       title: 'You deal with me',
       description: 'No account manager and no handoff. The person who looks at your file is the person who fixes it.'
     },
     {
       icon: Printer,
+      tone: 'bg-ink-m',
       title: 'Built for the press',
       description: 'Bleed, trim, crop marks, CMYK, imposition. The production details that decide whether a job comes back right.'
     },
     {
       icon: MessageSquare,
+      tone: 'bg-ink-y',
       title: 'Explained in plain English',
       description: 'Every fix comes back with a short note on what was wrong, so the same problem does not follow you to the next job.'
     }
@@ -106,8 +109,11 @@ const HomePage = () => {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="bg-card p-8 border-2 border-foreground"
                   >
-                    <div className="inline-flex items-center justify-center w-12 h-12 bg-muted mb-4">
-                      <Icon className="w-6 h-6 text-foreground" aria-hidden="true" />
+                    {/* Ink fill with a black icon: 8.3:1, 4.95:1 and 17.95:1.
+                        The heading below carries the meaning, so the colour is
+                        decoration, not a signal. */}
+                    <div className={`inline-flex items-center justify-center w-12 h-12 border-2 border-foreground mb-4 ${principle.tone}`}>
+                      <Icon className="w-6 h-6 text-black" aria-hidden="true" />
                     </div>
                     <h3 className="text-xl font-bold mb-3">{principle.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">

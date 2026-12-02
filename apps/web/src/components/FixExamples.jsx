@@ -63,11 +63,7 @@ const Placeholder = ({ kind }) => (
 const Pane = ({ kind, src, alt, caption, accent }) => (
   <figure className="m-0 flex flex-col gap-3">
     <figcaption className="flex items-center gap-2">
-      <span
-        className="inline-block w-3 h-3 border-2 border-foreground"
-        style={{ backgroundColor: accent }}
-        aria-hidden="true"
-      />
+      <span className={`inline-block w-3 h-3 border-2 border-foreground ${accent}`} aria-hidden="true" />
       <span className="text-xs font-bold uppercase tracking-widest">{kind}</span>
     </figcaption>
     {src ? (
@@ -129,14 +125,14 @@ const FixExamples = () => (
                 src={example.before}
                 alt={`${example.problem}: ${example.beforeCaption}`}
                 caption={example.beforeCaption}
-                accent="#EC008C"
+                accent="bg-ink-m"
               />
               <Pane
                 kind="After"
                 src={example.after}
                 alt={`${example.problem} resolved: ${example.afterCaption}`}
                 caption={example.afterCaption}
-                accent="#00AEEF"
+                accent="bg-ink-c"
               />
             </div>
           </motion.article>

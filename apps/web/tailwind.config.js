@@ -17,6 +17,19 @@ module.exports = {
     },
     extend: {
       colors: {
+        // Process inks, used as accents. Measured against WCAG 2.1:
+        //   on white  — cyan 2.53:1, magenta 4.25:1, yellow 1.17:1
+        //   black on  — cyan 8.30:1, magenta 4.95:1, yellow 17.95:1
+        // So none of them may carry text or stand alone as a UI indicator on
+        // white. Use them as fills with black text or icons on top, or as
+        // decoration that conveys nothing on its own. Never as the only
+        // signal for meaning: pair with a label, as the before/after chips do.
+        ink: {
+          c: "#00AEEF",
+          m: "#EC008C",
+          y: "#FFF200",
+          k: "#000000",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
