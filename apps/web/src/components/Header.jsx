@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Logo from './Logo.jsx';
+import AnimatedLogo from './AnimatedLogo.jsx';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,7 +41,7 @@ const Header = () => {
             to="/"
             className="hover:opacity-70 transition-opacity duration-200 flex items-center"
           >
-            <Logo className="h-8 md:h-10 w-auto" />
+            <AnimatedLogo className="h-8 md:h-10 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

@@ -50,13 +50,14 @@ const HomePage = () => {
               transition={{ duration: 0.8 }}
               className="flex flex-col items-start gap-8 max-w-3xl"
             >
-              <Logo className="h-16 md:h-20 w-auto text-white" />
+              <Logo className="h-24 md:h-32 w-auto text-white" />
               <h1 className="text-white">
                 Files that print right the first time
               </h1>
-              <p className="text-xl md:text-2xl text-white/80 leading-relaxed">
-                I&apos;m Jude, a print and graphic designer in Connecticut. Send me artwork that didn&apos;t pass, or a project from scratch. Either way it comes back press-ready.
-              </p>
+              <div className="text-xl md:text-2xl text-white/80 leading-relaxed">
+                <p>Send me artwork that didn&apos;t pass, or a project from scratch.</p>
+                <p>Either way it comes back press-ready.</p>
+              </div>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="https://willitprint.io"

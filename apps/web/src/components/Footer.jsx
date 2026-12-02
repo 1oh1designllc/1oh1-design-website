@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Logo from './Logo.jsx';
+import AnimatedLogo from './AnimatedLogo.jsx';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,7 +15,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <Link to="/" className="mb-4 hover:opacity-80 transition-opacity duration-200">
-              <Logo className="h-8 md:h-10 w-auto" />
+              <AnimatedLogo className="h-8 md:h-10 w-auto" />
             </Link>
             <p className="text-sm text-muted-foreground">
               © {currentYear} All rights reserved
