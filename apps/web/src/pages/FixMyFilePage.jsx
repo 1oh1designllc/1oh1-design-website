@@ -112,24 +112,38 @@ const FixMyFilePage = () => {
       <div className="min-h-screen flex flex-col bg-background">
         <Header />
 
-        <section className="py-24 bg-background overflow-hidden">
+        {/* overflow-x: clip rather than hidden. Both clip the plates, but
+            `hidden` creates a scroll container — a box that is scrollable in
+            principle even though no scrollbar shows — and iOS Safari will let
+            a finger pan one of those. `clip` clips without creating one, so
+            there is nothing to drag. `overflow: hidden` stays first as the
+            fallback for Safari before 16, which ignores `clip`. */}
+        <section className="py-24 bg-background" style={{ overflow: 'hidden', overflowX: 'clip' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-8 max-w-3xl">
-              <h1 className="grid text-foreground">
-                <motion.span {...plate('x', -26)} className="col-start-1 row-start-1 text-ink-c mix-blend-multiply" aria-hidden="true">
+              {/* The three colour plates are positioned out of flow on
+                  purpose. As grid items they counted toward the h1's scroll
+                  width, and sliding one 22px right made the heading wider
+                  than the screen for the 1.4s of the animation. The section
+                  clips it so the page never scrolled, but on iOS a clipped
+                  box that is wider than itself can still be panned by touch,
+                  so the hero slid sideways under your finger. Absolute
+                  plates cannot affect layout, at any width. */}
+              <h1 className="relative text-foreground">
+                <motion.span {...plate('x', -26)} className="absolute inset-0 text-ink-c mix-blend-multiply pointer-events-none" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
-                <motion.span {...plate('x', 22)} className="col-start-1 row-start-1 text-ink-m mix-blend-multiply" aria-hidden="true">
+                <motion.span {...plate('x', 22)} className="absolute inset-0 text-ink-m mix-blend-multiply pointer-events-none" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
-                <motion.span {...plate('y', 20)} className="col-start-1 row-start-1 text-ink-y mix-blend-multiply" aria-hidden="true">
+                <motion.span {...plate('y', 20)} className="absolute inset-0 text-ink-y mix-blend-multiply pointer-events-none" aria-hidden="true">
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
                 <motion.span
                   initial={reduceMotion ? {} : { opacity: 0 }}
                   animate={reduceMotion ? {} : { opacity: 1 }}
                   transition={{ duration: 1.4, ease: 'easeOut' }}
-                  className="col-start-1 row-start-1"
+                  className="relative block"
                 >
                   Your file didn&apos;t pass. Let&apos;s fix it.
                 </motion.span>
