@@ -7,6 +7,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import FixMyFilePage from './pages/FixMyFilePage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import TermsPage from './pages/TermsPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 // Clean URLs in production, where .htaccess rewrites every path to index.html.
 // Preview builds (VITE_PREVIEW=1) are opened from static hosting with no such
@@ -24,6 +25,10 @@ function App() {
         <Route path="/fix-my-file" element={<FixMyFilePage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        {/* Anything unmatched. Without this the site renders a blank white
+            page for a mistyped address, because .htaccess rewrites every
+            path to index.html and the router then matches nothing. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );
