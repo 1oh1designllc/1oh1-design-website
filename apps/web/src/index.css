@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+/* Archivo is the brand face. It arrived as DM Sans from the Horizons export
+   and was never changed over.
+   Requested as a variable range rather than fixed weights: the site uses
+   400, 500, 600, 700 and 900, and the old DM Sans request stopped at 700,
+   so every font-black heading was being faked by the browser. One variable
+   file covers the whole range and is smaller than five static cuts. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -75,7 +81,7 @@
   }
 
   body {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Archivo", sans-serif;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     overflow-x: clip;
@@ -83,7 +89,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Archivo", sans-serif;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;

@@ -68,7 +68,7 @@ const AboutPage = () => {
         <title>About - 1OH1 Design LLC</title>
         <meta
           name="description"
-          content="Jude runs 1OH1 Design LLC, a one-person print and graphic design studio in Connecticut, and built the Will It Print? file checker."
+          content="Jude runs 1OH1 Design LLC, a one-person print and graphic design studio, and built the Will It Print? file checker."
         />
       </Helmet>
 
@@ -86,7 +86,7 @@ const AboutPage = () => {
               <div className="flex flex-col gap-6">
                 <h1 className="text-foreground">Hi, I&apos;m Jude</h1>
                 <p className="text-xl text-muted-foreground leading-relaxed">
-                  I run 1OH1 Design LLC, a one-person print and graphic design studio in Connecticut. No team, no account managers. If you send a file, I am the one who opens it.
+                  I run 1OH1 Design LLC, a one-person print and graphic design studio. No team, no account managers. If you send a file, I am the one who opens it.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
                   I started in print behind the counter at FedEx Kinko&apos;s, and I have spent more than {YEARS_IN_PRINT} years in printing and copy since: walk-up jobs, rush orders, and whatever a customer happened to walk in with. You stop counting the files after a while. You also start spotting the ones that are going to be trouble before you open them.

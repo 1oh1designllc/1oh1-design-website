@@ -41,29 +41,30 @@
 ## Content
 - [ ] Before/after artwork for the three fix examples — Jude digging this out.
       See public/work/README.md for filenames and export notes.
-- [ ] Confirm the ONE ZERO ONE case-study copy on the Work page; it is a draft.
 - [ ] Two client logos: permission not yet requested.
 - [ ] PAD WRK and the Fight Night kit are unfinished; add as case studies later.
 - [ ] Tutorial videos: in progress, no home on the site yet.
 
 ## Confirm
-- [ ] **Body and heading font is DM Sans, not Archivo.** DM Sans came in with
-      the Horizons export and is still set for the whole site, in the @import
-      at the top of src/index.css and two font-family declarations below it.
-      Jude's brand notes call for Archivo. One line plus two declarations to
-      switch, but it restyles every page, so not changed unilaterally.
-      Archivo is more condensed and squarer in headlines, which suits the
-      boxed layout; at body size the two are close.
-- [ ] Turnaround time. "48 hours" belonged to the retired Quick Fix tier and is
-      not stated anywhere on the site now.
-- [ ] Does the no-fix-no-pay guarantee still apply under the flat $49? Kept on
-      the homepage on the basis that nothing retracted it.
-- [ ] "Twenty years" in the homepage copy, against 10+ recorded elsewhere.
-- [ ] "In Connecticut" in the hero — fine to keep, or drop?
-- [ ] Should the homepage sell the API and white-label tiers too, or stay on
-      Free and Pro until those launch?
+- [ ] Nothing outstanding.
 
 ## Settled
+- Font is Archivo, as the brand notes call for. Requested from Google Fonts
+  as a variable range (wght@400..900) rather than fixed cuts, because the
+  site uses 400/500/600/700/900 and the old DM Sans request stopped at 700,
+  so every font-black heading was being synthesised by the browser.
+- Turnaround time stays off the page for now. Nothing on the site states one,
+  so nothing to remove — but a customer will ask, so have an answer ready.
+- No-fix-no-pay applies at the flat $49. The homepage and /fix-my-file both
+  say so, and the Terms describe it. Confirmed, not assumed.
+- Twenty years in print is correct. The 10+ recorded elsewhere was stale.
+- "In Connecticut" removed from the About page and its meta description.
+  Deliberately kept in /privacy and /terms, where it identifies the legal
+  entity and sets Connecticut as the governing law.
+- ONE ZERO ONE case-study copy approved as written.
+- Homepage sells Free and Pro only until the other tiers launch. See
+  docs/PRICING.md for what the API and white-label tiers would need when
+  they do.
 - Build: code in this repo, not the Horizons builder.
 - Intake: form plus Stripe payment link, collected before work starts.
 - Email: MailerLite recommended, not yet set up.
