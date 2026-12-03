@@ -9,12 +9,12 @@ import Footer from '../components/Footer.jsx';
 /**
  * The money page: where the Will It Print? "needs help" CTA should land.
  *
- * SET THIS. Create a form at formspree.io and paste its endpoint here, e.g.
- * 'https://formspree.io/f/abcd1234'. While it is empty the form still works:
- * submitting opens a prefilled email instead, so the page is usable from day
- * one and gets better when the endpoint is set. Nothing else needs changing.
+ * Submissions go to the "Fix my file — job requests" form in the 1OH1 Design
+ * project on Formspree, which notifies 1oh1designllc@gmail.com. If this is
+ * ever blanked, the form falls back to opening a prefilled email to
+ * CONTACT_EMAIL rather than silently dropping what the customer typed.
  */
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://formspree.io/f/xbgyrrjr';
 
 const CONTACT_EMAIL = 'info@1oh1designllc.com';
 
