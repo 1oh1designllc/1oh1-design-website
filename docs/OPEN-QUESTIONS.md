@@ -36,12 +36,18 @@
 - [ ] Before/after artwork for the three fix examples — Jude digging this out.
       See public/work/README.md for filenames and export notes.
 - [ ] Confirm the ONE ZERO ONE case-study copy on the Work page; it is a draft.
-- [ ] About page still carries Horizons copy, unreviewed.
 - [ ] Two client logos: permission not yet requested.
 - [ ] PAD WRK and the Fight Night kit are unfinished; add as case studies later.
 - [ ] Tutorial videos: in progress, no home on the site yet.
 
 ## Confirm
+- [ ] **Body and heading font is DM Sans, not Archivo.** DM Sans came in with
+      the Horizons export and is still set for the whole site, in the @import
+      at the top of src/index.css and two font-family declarations below it.
+      Jude's brand notes call for Archivo. One line plus two declarations to
+      switch, but it restyles every page, so not changed unilaterally.
+      Archivo is more condensed and squarer in headlines, which suits the
+      boxed layout; at body size the two are close.
 - [ ] Turnaround time. "48 hours" belonged to the retired Quick Fix tier and is
       not stated anywhere on the site now.
 - [ ] Does the no-fix-no-pay guarantee still apply under the flat $49? Kept on
