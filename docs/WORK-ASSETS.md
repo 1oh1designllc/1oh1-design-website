@@ -1,5 +1,8 @@
 # Before/after artwork for the file-fix section
 
+(Moved out of apps/web/public/ so it is not published: anything under public/
+is served at the live domain, and these are internal notes.)
+
 Drop the real exports here, then set `before` and `after` in
 src/components/FixExamples.jsx to "/work/<filename>".
 

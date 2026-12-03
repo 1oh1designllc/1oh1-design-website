@@ -40,7 +40,7 @@
 
 ## Content
 - [ ] Before/after artwork for the three fix examples — Jude digging this out.
-      See public/work/README.md for filenames and export notes.
+      See docs/WORK-ASSETS.md for filenames and export notes.
 - [ ] Two client logos: permission not yet requested.
 - [ ] PAD WRK and the Fight Night kit are unfinished; add as case studies later.
 - [ ] Tutorial videos: in progress, no home on the site yet.
