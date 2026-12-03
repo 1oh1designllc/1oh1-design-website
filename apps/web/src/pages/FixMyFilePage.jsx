@@ -9,11 +9,10 @@ import Footer from '../components/Footer.jsx';
 /**
  * The money page: where the Will It Print? "needs help" CTA should land.
  *
- * SET THIS. Create a form at formspree.io (Jude already uses Formspree on
- * onezeroone.store) and paste its endpoint, e.g. 'https://formspree.io/f/abcd1234'.
- * While it is empty the form still works: submitting opens a prefilled email
- * instead, so the page is usable from day one and gets better when the
- * endpoint is set. Nothing else needs changing.
+ * SET THIS. Create a form at formspree.io and paste its endpoint here, e.g.
+ * 'https://formspree.io/f/abcd1234'. While it is empty the form still works:
+ * submitting opens a prefilled email instead, so the page is usable from day
+ * one and gets better when the endpoint is set. Nothing else needs changing.
  */
 const FORM_ENDPOINT = '';
 
@@ -52,11 +51,35 @@ const BLANK = {
   quantity: '', printer: '', deadline: '', notes: ''
 };
 
+// Formspree shows each key it is sent as the field name in the notification
+// email, so the keys below are written the way they should read in an inbox.
+//
+// The four lowercase ones are Formspree's own special fields and have to be
+// spelled exactly like this: `subject` becomes the email's Subject header and
+// `email` its Reply-To, so hitting Reply in the inbox answers the customer
+// directly. These replaced the older _subject and _replyto names, which are
+// now ignored. The honeypot is still _gotcha.
+const toSubmission = (form) => ({
+  subject: `Fix my file — ${form.printing || 'print job'}${form.name ? ` (${form.name})` : ''}`,
+  email: form.email,
+  name: form.name,
+  message: form.notes || '(none)',
+  'File link': form.fileLink || '(will email the file separately)',
+  Printing: form.printing,
+  'Finished size': form.size,
+  Quantity: form.quantity,
+  Printer: form.printer || '(not known)',
+  Deadline: form.deadline || '(none given)',
+  'Agreed to Terms of Use': 'Yes'
+});
+
 const FixMyFilePage = () => {
   const reduceMotion = useReducedMotion();
   const [form, setForm] = useState(BLANK);
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  // Honeypot. Hidden from people and from screen readers; only bots fill it.
+  const [trap, setTrap] = useState('');
 
   const update = (field) => (event) => setForm({ ...form, [field]: event.target.value });
 
@@ -95,7 +118,7 @@ const FixMyFilePage = () => {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...form, agreedToTerms: true })
+        body: JSON.stringify({ ...toSubmission(form), _gotcha: trap })
       });
       if (!response.ok) throw new Error(`Form responded ${response.status}`);
       setStatus('sent');
@@ -307,6 +330,24 @@ const FixMyFilePage = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate={false}>
+                {/* Honeypot. Clipped to a 1px box rather than pushed off to a
+                    negative offset: the page has already had one sideways-drag
+                    bug from an element sitting outside the viewport, and this
+                    cannot cause another. aria-hidden and tabIndex keep it away
+                    from screen readers and keyboard tabbing. */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  value={trap}
+                  onChange={(event) => setTrap(event.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute', width: 1, height: 1,
+                    padding: 0, border: 0, overflow: 'hidden', clipPath: 'inset(50%)'
+                  }}
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <label className={label} htmlFor="name">
                     Your name
