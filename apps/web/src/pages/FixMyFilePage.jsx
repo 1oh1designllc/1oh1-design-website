@@ -46,9 +46,25 @@ const measureHero = () => {
   };
 };
 
+// The same sizes Will It Print? offers, grouped by its product types and read
+// off the live tool so the two stay in step. Someone who has just had a file
+// checked should find the size they picked there waiting here. Custom is last
+// because the tool has no preset sizes behind it, and choosing it reveals a
+// text field instead.
+const SIZE_GROUPS = [
+  { label: 'Business card', sizes: ['3.5 × 2 in'] },
+  { label: 'Postcard', sizes: ['4 × 6 in', '5 × 7 in'] },
+  { label: 'Flyer', sizes: ['8.5 × 11 in', '5.5 × 8.5 in'] },
+  { label: 'Brochure', sizes: ['11 × 8.5 in', '14 × 8.5 in', '17 × 11 in'] },
+  { label: 'Poster', sizes: ['11 × 17 in', '17 × 22 in', '18 × 24 in', '24 × 36 in'] },
+  { label: 'Sticker', sizes: ['3 × 3 in'] }
+];
+
+const CUSTOM_SIZE = 'Something else';
+
 const BLANK = {
   name: '', email: '', fileLink: '', printing: '', size: '',
-  quantity: '', printer: '', deadline: '', notes: ''
+  sizeCustom: '', printer: '', deadline: '', notes: ''
 };
 
 // Formspree shows each key it is sent as the field name in the notification
@@ -66,8 +82,7 @@ const toSubmission = (form) => ({
   message: form.notes || '(none)',
   'File link': form.fileLink || '(will email the file separately)',
   Printing: form.printing,
-  'Finished size': form.size,
-  Quantity: form.quantity,
+  'Finished size': form.size === CUSTOM_SIZE ? form.sizeCustom : form.size,
   Printer: form.printer || '(not known)',
   Deadline: form.deadline || '(none given)',
   'Agreed to Terms of Use': 'Yes'
@@ -83,14 +98,19 @@ const FixMyFilePage = () => {
 
   const update = (field) => (event) => setForm({ ...form, [field]: event.target.value });
 
+  const scrollToForm = () => {
+    const target = document.getElementById('send');
+    if (!target) return;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
   const asText = () =>
     [
       `Name: ${form.name}`,
       `Email: ${form.email}`,
       `File link: ${form.fileLink || '(will email the file separately)'}`,
       `Printing: ${form.printing}`,
-      `Size: ${form.size}`,
-      `Quantity: ${form.quantity}`,
+      `Size: ${form.size === CUSTOM_SIZE ? form.sizeCustom : form.size}`,
       `Printer: ${form.printer || '(not known)'}`,
       `Deadline: ${form.deadline || '(none given)'}`,
       '',
@@ -254,13 +274,20 @@ const FixMyFilePage = () => {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="#send"
+                {/* Scrolls by script rather than href="#send". A plain hash
+                    link breaks under HashRouter, which preview builds use:
+                    the hash becomes #send, the router reads that as a route
+                    called /send, matches nothing and renders a blank page.
+                    scrollIntoView behaves the same under both routers and
+                    leaves the URL alone. */}
+                <button
+                  type="button"
+                  onClick={scrollToForm}
                   className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 font-bold text-lg hover:bg-foreground/85 active:scale-95 transition-all duration-200"
                 >
                   Send my file
                   <ArrowRight className="w-5 h-5" aria-hidden="true" />
-                </a>
+                </button>
                 <p className="text-muted-foreground">
                   Flat <strong className="text-foreground">$49</strong>, and you see the price before anything starts.
                 </p>
@@ -378,16 +405,38 @@ const FixMyFilePage = () => {
                   <input id="printing" className={field} value={form.printing} onChange={update('printing')} required placeholder="Flyers, business cards, a poster" />
                 </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <label className={label} htmlFor="size">
-                    Finished size
-                    <input id="size" className={field} value={form.size} onChange={update('size')} required placeholder={'5 x 7 in'} />
+                <label className={label} htmlFor="size">
+                  Finished size
+                  <select
+                    id="size"
+                    className={field}
+                    value={form.size}
+                    onChange={update('size')}
+                    required
+                  >
+                    <option value="" disabled>Choose a size</option>
+                    {SIZE_GROUPS.map((group) => (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.sizes.map((s) => <option key={s} value={s}>{s}</option>)}
+                      </optgroup>
+                    ))}
+                    <option value={CUSTOM_SIZE}>{CUSTOM_SIZE}</option>
+                  </select>
+                </label>
+
+                {form.size === CUSTOM_SIZE && (
+                  <label className={label} htmlFor="sizeCustom">
+                    What size is it?
+                    <input
+                      id="sizeCustom"
+                      className={field}
+                      value={form.sizeCustom}
+                      onChange={update('sizeCustom')}
+                      required
+                      placeholder="Width x height, and inches or mm"
+                    />
                   </label>
-                  <label className={label} htmlFor="quantity">
-                    Quantity
-                    <input id="quantity" className={field} value={form.quantity} onChange={update('quantity')} required placeholder="500" />
-                  </label>
-                </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <label className={label} htmlFor="printer">
