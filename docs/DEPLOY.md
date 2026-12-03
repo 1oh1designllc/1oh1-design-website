@@ -1,103 +1,102 @@
-# Deploying to Hostinger
+# Deploying
 
-The site is a static build: HTML, CSS, JS and images. No server-side code, no
-database, no Node on the host. Anything that can serve files can serve it.
+**Push to `main`. That is the whole process.**
 
-## Build it
+A GitHub Action builds the site and force-pushes the built files to the
+`deploy` branch. Hostinger watches `deploy` and pulls it into `public_html`
+automatically. End to end it takes under a minute.
+
+Nothing is zipped, uploaded, or dragged into File Manager by hand. That
+matters: the manual route is how an unstyled site once shipped, because the
+CSS filename changed and the old one got published alongside a new
+`index.html`.
+
+## Where it goes
+
+| Site | Domain | Deploys from |
+| --- | --- | --- |
+| Staging | `hushed-darkorchid-trout-70.hostingersite.com` | `deploy` branch, automatically |
+| Live | `1oh1designllc.com` | Still on Hostinger AI Builder — not yet moved |
+
+Staging exists so changes can be seen on real hosting before they reach
+customers. Keep it. It earned its place the day it was created by catching a
+honeypot bug that would have sent every enquiry silently to spam.
+
+## The deploy branch
+
+Generated, never edited. Each CI run replaces it wholesale, so a commit made
+to it directly is gone on the next push to `main`. It holds the built site at
+its root — `index.html`, `assets/`, `.htaccess` — which is exactly what
+Hostinger drops into `public_html`.
+
+Pointing Hostinger at `main` instead would publish `src/` and `package.json`,
+because Hostinger checks out files and does not run a build.
+
+## What CI refuses to publish
+
+The job fails rather than deploying when:
+
+- `index.html` is missing
+- **`.htaccess` is missing.** Without it every route except the homepage
+  returns the host's 404. The funnel points straight at `/fix-my-file`, so
+  this is the highest-consequence file in the build, and it is a dotfile,
+  which is the easiest kind to lose.
+- `index.html` references an asset that is not in the output. Vite
+  content-hashes filenames, so a build can change the CSS name while the JS
+  name stays put. This check is the one that would have caught the unstyled
+  release.
+
+## Building locally
 
 ```bash
 cd apps/web
-npm run build        # writes dist/apps/web at the repo root
+npm run build        # writes dist/apps/web
 ```
 
-That regenerates `sitemap.xml` and `llms.txt` from `apps/web/tools/pages.js`
-first, then builds. The whole thing is about 670 KB.
+`sitemap.xml` and `llms.txt` are regenerated first, from
+`apps/web/tools/pages.js`. **Add a new page there** or it will be in neither
+file — that is how `/fix-my-file`, the page the whole funnel points at, came
+to be missing from the sitemap.
 
-What ends up in `dist/apps/web`:
+To serve a production build locally, remember a plain static server has no
+`.htaccess`, so deep links 404. Load `/` and navigate in-app.
 
-| File | Why it matters |
-| --- | --- |
-| `index.html` | The only HTML file. Every route renders from it. |
-| `assets/*.js`, `assets/*.css` | Content-hashed, so the names change on every meaningful edit. Old names must not be left behind. |
-| `.htaccess` | **Load-bearing.** Without it every page except the homepage returns 404. |
-| `favicon.svg`, `robots.txt`, `sitemap.xml`, `llms.txt` | |
-| `work/ozo/*.webp` | Case-study images. |
+## Checking a deploy
 
-## The one thing that breaks this
+- [ ] `/fix-my-file` typed directly into a fresh tab. A 404 means `.htaccess`
+      did not survive.
+- [ ] A nonsense URL such as `/asdf` shows the 404 page, not a blank screen.
+- [ ] Headings render in Archivo.
+- [ ] Submit the form and confirm it reaches `1oh1designllc@gmail.com`, and
+      that Reply addresses the customer rather than Formspree. Check the
+      **Inbox**, not just that the page said "Got it." — Formspree discards
+      spam silently and still reports success.
 
-`.htaccess` rewrites every unknown path to `index.html` so React Router can
-handle it:
+## Rolling back
 
-```apache
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
-```
+Revert the commit on `main` and push. CI rebuilds and Hostinger redeploys.
+There is no database and no state, so rollback is just the previous build.
 
-Without it, `1oh1designllc.com` works and `1oh1designllc.com/fix-my-file`
-returns the host's 404 page. The funnel points straight at that URL, so this
-is the single highest-consequence file in the upload.
+For something faster, hPanel → Advanced → GIT has a **Redeploy** button and a
+list of past deployments.
 
-It is also the easiest to lose: it starts with a dot, so file managers hide it
-by default and some zip extractors skip it. **Turn on "show hidden files" in
-Hostinger's File Manager and confirm it is there before you call the deploy
-done.**
+## Still to do for the live domain
 
-## Upload
+`1oh1designllc.com` is an AI Builder site, so it has no `public_html` to
+deploy into. Moving it means deleting the AI Builder site and creating a
+PHP/HTML one on that domain, then connecting Git the same way.
 
-1. **Back up what is live first.** In hPanel's File Manager, select everything
-   in `public_html`, compress it to a zip, and download that zip. If the new
-   site misbehaves you can put the old one back in a minute. Do not skip this:
-   the current site was built in Hostinger Horizons and you cannot rebuild it
-   from this repo.
-2. Delete the old contents of `public_html`, or move them into a `_old/`
-   folder. Leaving them in place is what causes a stale asset to be served
-   alongside a new `index.html`.
-3. Upload `1oh1-site-deploy.zip` into `public_html` and extract it there.
-   Check that `index.html` sits directly in `public_html`, not inside a
-   nested folder.
-4. Turn on hidden files and confirm `.htaccess` is present.
-5. Delete the uploaded zip from the server.
+**Deleting the AI Builder site is not reversible**, and it cannot be rebuilt
+from this repo. The original Horizons export is the only copy of what it was,
+and it is in this repo's history.
 
-## Check it worked
-
-Do these in order. Stop at the first failure.
-
-- [ ] `1oh1designllc.com` loads and is styled. Unstyled means the CSS did not
-      upload or the path is wrong.
-- [ ] Go straight to `1oh1designllc.com/fix-my-file` in a fresh tab — typed,
-      not clicked. A 404 here means `.htaccess` is missing or ignored.
-- [ ] Same for `/about`, `/portfolio`, `/privacy`, `/terms`.
-- [ ] A nonsense URL such as `/asdf` shows the 404 page, not a blank screen
-      and not the host's error page.
-- [ ] Headings render in Archivo, not a system sans.
-- [ ] **Submit the Fix my file form for real.** This could never be tested in
-      the preview, because the Claude artifact sandbox blocks outbound
-      requests. It is the main reason to deploy. Check the mail arrives at
-      `1oh1designllc@gmail.com` and that hitting Reply addresses the customer.
-- [ ] Open the site on a phone. Confirm no page drags sideways.
-
-## After it is live
+## After the live switchover
 
 - Set **Restrict Submissions to Domain** to `1oh1designllc.com` in the
-  Formspree project settings. It could not be set earlier without blocking
-  the preview. This cuts off-site spam.
-- Set the Formspree project timezone to Eastern so submission timestamps read
-  in local time instead of UTC.
-- Delete the `DIAGNOSTIC — ignore` test submission.
-- Submit `https://1oh1designllc.com/sitemap.xml` in Google Search Console.
-- Point the Will It Print? failure CTA at `https://1oh1designllc.com/fix-my-file`.
-  That lives in the willitprint.io codebase, not this repo, and until it is
-  done the funnel does not connect.
-
-## Redeploying later
-
-Same steps, with one addition: **delete the old `assets/` folder before
-extracting the new one.** Filenames are content-hashed, so a new build does
-not overwrite the old files, it sits beside them. They are harmless but they
-accumulate.
-
-## If something is wrong
-
-Put the backup zip back. The site is static, so rollback is just replacing
-files — there is no database to migrate and no state to lose.
+  Formspree project. Not before: it would block staging.
+- Set the Formspree project timezone to Eastern. It is on UTC.
+- Delete the test submissions.
+- Submit `https://1oh1designllc.com/sitemap.xml` to Google Search Console.
+- Point the Will It Print? failure CTA at
+  `https://1oh1designllc.com/fix-my-file`. That lives in the willitprint.io
+  codebase, not here, and until it is done the funnel does not connect.
