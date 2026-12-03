@@ -1,0 +1,83 @@
+name: Build and publish deploy branch
+
+# Hostinger's Git integration checks out a branch into public_html. It does
+# not run a build, so pointing it at main would publish src/, package.json
+# and node_modules instead of a website. This workflow builds on every push
+# to main and force-pushes ONLY the built output to a `deploy` branch, which
+# is what Hostinger is pointed at.
+#
+# So the release process becomes: push to main, wait for this to go green,
+# and the site updates. Nothing to zip, nothing to drag into File Manager,
+# and no chance of uploading a stale asset filename by hand.
+#
+# The deploy branch is generated. Never commit to it directly: every run
+# replaces it wholesale.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-branch
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@v4
+        with:
+          # Full history, not a shallow clone: generate-seo.js reads each
+          # page's last commit date for the sitemap's lastmod. With the
+          # default depth of 1 every page would claim it changed today.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        working-directory: apps/web
+
+      - name: Check the build is complete before publishing it
+        run: |
+          out=dist/apps/web
+          test -f "$out/index.html" || { echo "::error::no index.html in build output"; exit 1; }
+          # .htaccess is what makes every route except / work. It is a
+          # dotfile, so it is the one most easily lost in a bad copy.
+          test -f "$out/.htaccess" || { echo "::error::.htaccess missing -- every deep link would 404"; exit 1; }
+          # Every asset index.html references must actually exist.
+          missing=0
+          for ref in $(grep -o 'assets/[A-Za-z0-9_.-]*' "$out/index.html" | sort -u); do
+            if [ ! -f "$out/$ref" ]; then
+              echo "::error::index.html references $ref, which is not in the build"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+          echo "Build verified: $(find "$out" -type f | wc -l) files."
+
+      - name: Publish the built site to the deploy branch
+        run: |
+          cd dist/apps/web
+          # .htaccess and any other dotfile must be committed, and the repo's
+          # own .gitignore (which ignores dist/) must not apply here.
+          git init -q -b deploy
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git commit -q -m "Build of ${GITHUB_SHA::7}"
+          git push -q --force \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" \
+            deploy
+          echo "Pushed $(git ls-files | wc -l) files to the deploy branch."

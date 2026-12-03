@@ -20,5 +20,8 @@ test-results/
 coverage/
 *.log
 
-# Regenerated on every build by tools/generate-llms.js
+# Both are regenerated on every build by apps/web/tools/generate-seo.js from
+# apps/web/tools/pages.js, which is the file to edit. Committing them would
+# mean a diff on every build for no reason.
 apps/web/public/llms.txt
+apps/web/public/sitemap.xml
