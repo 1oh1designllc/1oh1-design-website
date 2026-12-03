@@ -67,6 +67,63 @@ const BLANK = {
   sizeCustom: '', printer: '', deadline: '', notes: ''
 };
 
+// --- Hand-off from Will It Print? --------------------------------------------
+//
+// The tool's "Fix my file" button arrives here with the check's context in the
+// query string: file, size, method and issues. The artwork itself never
+// travels -- Will It Print? runs entirely in the browser by design and the
+// file never leaves it -- but everything the customer already told the tool
+// does, so they should not have to type any of it twice.
+//
+// Sizes need parsing rather than string matching. The tool formats them with
+// toFixed(2), so a 3.5 x 2 business card arrives as "3.50 × 2.00 in" and an
+// exact-string lookup against the dropdown would miss every time and silently
+// leave the field empty.
+const DIMS = (raw) => {
+  const nums = String(raw ?? '').match(/\d+(?:\.\d+)?/g);
+  return nums && nums.length >= 2 ? [parseFloat(nums[0]), parseFloat(nums[1])] : null;
+};
+
+const matchSize = (raw) => {
+  const want = DIMS(raw);
+  if (!want) return null;
+  const near = (a, b) => Math.abs(a - b) < 0.02;
+  const options = SIZE_GROUPS.flatMap((g) => g.sizes.map((s) => ({ size: s, product: g.label, d: DIMS(s) })));
+  // Same orientation wins before a rotated match, otherwise an 11 x 8.5
+  // brochure would match the 8.5 x 11 flyer turned sideways and be filed
+  // as the wrong product.
+  return (
+    options.find((o) => o.d && near(o.d[0], want[0]) && near(o.d[1], want[1])) ||
+    options.find((o) => o.d && near(o.d[0], want[1]) && near(o.d[1], want[0])) ||
+    null
+  );
+};
+
+const prefillFromCheck = (search) => {
+  const q = new URLSearchParams(search);
+  const file = q.get('file');
+  const size = q.get('size');
+  const method = q.get('method');
+  const issues = q.get('issues');
+  if (!file && !size && !method && !issues) return null;
+
+  const matched = size ? matchSize(size) : null;
+  const notes = [
+    file && `File from the print check: ${file}`,
+    method && `Printing method: ${method}`,
+    issues && `Flagged by Will It Print?: ${issues}`
+  ].filter(Boolean).join('\n');
+
+  return {
+    // A matched size also names the product, so "What are you printing?"
+    // fills itself from the same parse.
+    printing: matched ? matched.product : '',
+    size: matched ? matched.size : size ? CUSTOM_SIZE : '',
+    sizeCustom: matched ? '' : size || '',
+    notes
+  };
+};
+
 // Formspree shows each key it is sent as the field name in the notification
 // email, so the keys below are written the way they should read in an inbox.
 //
@@ -90,7 +147,12 @@ const toSubmission = (form) => ({
 
 const FixMyFilePage = () => {
   const reduceMotion = useReducedMotion();
-  const [form, setForm] = useState(BLANK);
+  // Computed in the initial state rather than an effect, so the fields are
+  // already filled on the first paint and nothing visibly jumps.
+  const [carried] = useState(() =>
+    typeof window === 'undefined' ? null : prefillFromCheck(window.location.search)
+  );
+  const [form, setForm] = useState(() => ({ ...BLANK, ...(carried || {}) }));
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   // Honeypot. Hidden from people and from screen readers; only bots fill it.
@@ -370,6 +432,24 @@ const FixMyFilePage = () => {
                 </p>
               </div>
             ) : (
+              <>
+              {/* Say plainly what came across from the check, and that the
+                  artwork did not. Will It Print? never uploads the file, so
+                  someone who assumed it travelled with them would otherwise
+                  send a job with nothing attached. */}
+              {carried && (
+                <div className="border-2 border-foreground bg-background p-4 mb-6 flex flex-col gap-2">
+                  <p className="text-sm font-bold uppercase tracking-widest">
+                    Filled in from your print check
+                  </p>
+                  <p className="text-muted-foreground">
+                    Change anything that looks wrong. Your artwork stays on your
+                    computer — Will It Print? never uploads it — so still send me
+                    a link to the file, or email it over after.
+                  </p>
+                </div>
+              )}
+
               <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate={false}>
                 {/* Honeypot. Clipped to a 1px box rather than pushed off to a
                     negative offset: the page has already had one sideways-drag
@@ -533,6 +613,7 @@ const FixMyFilePage = () => {
                   {status !== 'sending' && <ArrowRight className="w-5 h-5" aria-hidden="true" />}
                 </button>
               </form>
+              </>
             )}
           </div>
         </section>
