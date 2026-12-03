@@ -120,16 +120,23 @@ const FixMyFilePage = () => {
       'Agreed to the Terms of Use, including the refund and problem-reporting policy.'
     ].join('\n');
 
+  // Hands the filled-in form to the customer's mail app. Used both when no
+  // endpoint is configured and as the escape hatch after a failed send.
+  const emailInstead = () => {
+    const subject = encodeURIComponent(`Fix my file — ${form.printing || 'print job'}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(asText())}`;
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!agreed || status === 'sending') return;
 
-    // No endpoint configured yet: hand the answers to the customer's mail
-    // client rather than silently dropping them.
+    // No endpoint configured: hand the answers to the customer's mail client
+    // rather than silently dropping them.
+    // Deliberately does not claim "sent": opening a mail app is not proof
+    // that anything was sent, and the customer still has to press send.
     if (!FORM_ENDPOINT) {
-      const subject = encodeURIComponent(`Fix my file — ${form.printing || 'print job'}`);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(asText())}`;
-      setStatus('sent');
+      emailInstead();
       return;
     }
 
@@ -479,10 +486,35 @@ const FixMyFilePage = () => {
                   </label>
                 </div>
 
+                {/* A failure here must not cost the customer what they typed.
+                    The send can fail for reasons neither of us controls: an
+                    ad blocker or privacy extension blocking the form host,
+                    an office network doing the same, or Formspree being
+                    down. The button hands the whole filled-in form to their
+                    mail app so the job still reaches Jude. */}
                 {status === 'error' && (
-                  <p role="alert" className="border-2 border-ink-m p-4 text-foreground">
-                    That did not send. Please try again, or email {CONTACT_EMAIL} directly so your job is not stuck here.
-                  </p>
+                  <div role="alert" className="border-2 border-ink-m p-4 flex flex-col gap-3">
+                    <p className="text-foreground">
+                      That did not send — something between your browser and the form blocked it.
+                      Nothing you typed is lost.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={emailInstead}
+                        className="inline-flex items-center gap-2 bg-foreground text-background px-5 py-3 font-bold hover:bg-foreground/85 active:scale-95 transition-all duration-200"
+                      >
+                        Send it as an email instead
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <span className="text-sm text-muted-foreground">
+                        Opens your mail app with everything above filled in.
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Or write to {CONTACT_EMAIL} directly. Trying again is worth a shot too.
+                    </p>
+                  </div>
                 )}
 
                 <button
