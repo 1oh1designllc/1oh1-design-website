@@ -17,13 +17,19 @@
       Must be added to the Privacy Policy when they go live: the MailerLite
       newsletter, and analytics of any kind. The site runs neither today and
       the policy says so.
-- [ ] **Formspree endpoint for the intake form.** The /fix-my-file page is
-      built and the form works, but FORM_ENDPOINT at the top of
-      src/pages/FixMyFilePage.jsx is empty. Until it is set, submitting opens
-      a prefilled email instead of delivering to an inbox. Create a form at
-      formspree.io (Jude already uses it on onezeroone.store) and paste the
-      endpoint — nothing else needs changing. Test a real submission before
-      launch.
+- [ ] **Test a real submission on the live domain.** The endpoint is set and
+      confirmed working (a direct POST returns 200 {"ok":true}), but it
+      CANNOT be tested from the Claude artifact preview: that sandbox blocks
+      fetch to every other host by design, so the form will always report a
+      failed send there. This is the first thing to check after deploying.
+      Form: "Fix my file — job requests", 1OH1 Design project, endpoint
+      https://formspree.io/f/xbgyrrjr, notifying 1oh1designllc@gmail.com.
+      Free plan limits worth knowing: 50 submissions a month, 2 linked
+      emails (both used), and no file uploads — which is why the form asks
+      for a link to the artwork rather than the file itself.
+      After launch, set "Restrict Submissions to Domain" to
+      1oh1designllc.com in the project settings to cut off-site spam. It
+      cannot be set earlier without blocking the preview.
 - [ ] **Point the Will It Print? failure CTA at /fix-my-file.** That lives in
       the willitprint.io app, not this repo, so it has to be changed there.
       Without it the funnel does not actually connect.
