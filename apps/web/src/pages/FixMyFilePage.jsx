@@ -145,7 +145,14 @@ const FixMyFilePage = () => {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...toSubmission(form), _gotcha: trap })
+        // _gotcha is sent ONLY when a bot has actually filled it. Formspree
+        // treats the field as tripped when the key is present at all, not
+        // when it holds a value: sending _gotcha:"" marked every submission
+        // as spam. Formspree then discards spam silently and still answers
+        // 200, so the customer saw "Got it." and nothing reached the inbox.
+        // Verified on staging -- identical payloads, one with the empty key
+        // and one without, landed in Spam and Inbox respectively.
+        body: JSON.stringify({ ...toSubmission(form), ...(trap ? { _gotcha: trap } : {}) })
       });
       if (!response.ok) throw new Error(`Form responded ${response.status}`);
       setStatus('sent');
