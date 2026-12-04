@@ -30,8 +30,6 @@
 - [ ] **Decide on "Restrict Submissions to Domain"** in the Formspree project.
       Left unset on purpose: it would block the staging site, which is what
       caught the honeypot bug. Set it only if spam actually appears.
-- [ ] **Submit the sitemap** at https://1oh1designllc.com/sitemap.xml to Google
-      Search Console, so the pages get indexed.
 - [ ] **Turnaround is 48 hours.** Decided 2026-12-03. Still not written on the
       page — worth revisiting, since a stated 48 hours is a reason to choose
       him over a printer's vague "we'll look at it", and the people arriving
@@ -49,6 +47,9 @@
 - [ ] Nothing outstanding.
 
 ## Settled
+- Google Search Console verified (HTML file method -- the token file lives at
+  apps/web/public/googlec1caebfec87a243a.html and must not be deleted) and
+  the sitemap submitted, 2026-12-04.
 - Live on 1oh1designllc.com from 2026-12-03, deployed from the `deploy`
   branch, verified end to end including a real submission reaching the
   Formspree Inbox. See docs/DOMAIN-SWITCHOVER.md.
