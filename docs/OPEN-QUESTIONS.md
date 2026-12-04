@@ -17,26 +17,24 @@
       Must be added to the Privacy Policy when they go live: the MailerLite
       newsletter, and analytics of any kind. The site runs neither today and
       the policy says so.
-- [ ] **Test a real submission on the live domain.** The endpoint is set and
-      confirmed working (a direct POST returns 200 {"ok":true}), but it
-      CANNOT be tested from the Claude artifact preview: that sandbox blocks
-      fetch to every other host by design, so the form will always report a
-      failed send there. This is the first thing to check after deploying.
-      Form: "Fix my file — job requests", 1OH1 Design project, endpoint
-      https://formspree.io/f/xbgyrrjr, notifying 1oh1designllc@gmail.com.
-      Free plan limits worth knowing: 50 submissions a month, 2 linked
-      emails (both used), and no file uploads — which is why the form asks
-      for a link to the artwork rather than the file itself.
-      After launch, set "Restrict Submissions to Domain" to
-      1oh1designllc.com in the project settings to cut off-site spam. It
-      cannot be set earlier without blocking the preview.
-- [ ] **Point the Will It Print? failure CTA at /fix-my-file.** That lives in
-      the willitprint.io app, not this repo, so it has to be changed there.
-      Without it the funnel does not actually connect.
 - [ ] **Real social URLs**, or leave them off. The export pointed the Instagram,
       LinkedIn and Dribbble icons at those sites' home pages rather than Jude's
       profiles, so the icons are gone for now. There is a ONE ZERO ONE Instagram
       (@onezeroone.store) but no known 1OH1 Design account.
+
+## Do next
+- [ ] **Three before/after examples on /fix-my-file are labelled placeholders.**
+      This is the weakest thing a customer sees. The page asks someone to pay
+      $49 on the strength of work they cannot look at. Real artwork would do
+      more for conversion than anything else outstanding.
+- [ ] **Decide on "Restrict Submissions to Domain"** in the Formspree project.
+      Left unset on purpose: it would block the staging site, which is what
+      caught the honeypot bug. Set it only if spam actually appears.
+- [ ] **Submit the sitemap** at https://1oh1designllc.com/sitemap.xml to Google
+      Search Console, so the pages get indexed.
+- [ ] **Have an answer ready for turnaround time.** It is deliberately not on
+      the page, but it is the first thing a customer with a deadline asks.
+- [ ] Delete the test submissions from the Formspree inbox.
 
 ## Content
 - [ ] Before/after artwork for the three fix examples — Jude digging this out.
@@ -49,6 +47,13 @@
 - [ ] Nothing outstanding.
 
 ## Settled
+- Live on 1oh1designllc.com from 2026-12-03, deployed from the `deploy`
+  branch, verified end to end including a real submission reaching the
+  Formspree Inbox. See docs/DOMAIN-SWITCHOVER.md.
+- Will It Print? CTA now points at https://1oh1designllc.com/fix-my-file
+  (will-it-print PR #1, merged and deployed). The hand-off fills the intake
+  form from the check's product, size and flagged issues.
+- Formspree project timezone set to America/New_York.
 - Font is Archivo, as the brand notes call for. Requested from Google Fonts
   as a variable range (wght@400..900) rather than fixed cuts, because the
   site uses 400/500/600/700/900 and the old DM Sans request stopped at 700,
