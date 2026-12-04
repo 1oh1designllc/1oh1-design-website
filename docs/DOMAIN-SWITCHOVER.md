@@ -86,3 +86,54 @@ unaffected by any of this — it is the fallback for checking whether a problem
 is the build or the new hosting.
 
 The AI Builder site is the only thing here that cannot be brought back.
+
+---
+
+## What actually happened, 2026-12-03
+
+Recorded so the next attempt does not repeat it.
+
+### The sequencing was wrong
+
+The new PHP/HTML site was created **with the live domain attached**, then Git
+was to be connected afterwards. That opens a window where the domain serves
+an empty `public_html`.
+
+Do it the other way round:
+
+1. Create the new site on a **temporary** domain.
+2. Connect Git, deploy, and verify it fully on that temporary address.
+3. Only then move the live domain onto the finished site.
+
+The downtime window then lasts seconds rather than as long as any step in
+the middle takes. This matters more than it looks: the browser connection
+dropped mid-way, and because the domain had already been moved, the site sat
+empty until it could be picked up again.
+
+### The AI Builder site was not deleted
+
+hPanel offers **Change domain** alongside Delete. The old site was moved to
+`poetic-purple-raven-21.hostingersite.com` instead of being destroyed, which
+freed `1oh1designllc.com` and keeps the old placeholder as a rollback. There
+was never a reason to delete it.
+
+### Hostinger got stuck
+
+The new site has been showing **"Domain is being connected"** for 13 hours.
+While it is in that state the site is locked: its dashboard, GIT page and
+File Manager all redirect back to hPanel's home, so neither Git nor a manual
+upload is possible. This is a platform-side job that did not finish, not a
+configuration mistake — it needs Hostinger support to clear it.
+
+### DNS and email were never at risk
+
+Checked again while the site was stuck. Every mail record is exactly as it
+was before the switchover began: MX to mx1/mx2, the SPF TXT record, all three
+DKIM CNAMEs, autodiscover and autoconfig. The website records are unchanged
+too — `ALIAS @` and `CNAME www` still point at `*.cdn.hstgr.net`. The only
+addition is an `A` record for `ftp`, created with the new site.
+
+So the domain is pointing where it should. What has not happened is Hostinger
+repointing that CDN hostname from the old Horizons app to the new site's
+`public_html`, which is why the domain serves an empty page titled
+"Hostinger Horizons".
