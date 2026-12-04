@@ -137,3 +137,48 @@ So the domain is pointing where it should. What has not happened is Hostinger
 repointing that CDN hostname from the old Horizons app to the new site's
 `public_html`, which is why the domain serves an empty page titled
 "Hostinger Horizons".
+
+---
+
+## Done — 2026-12-03, 22:30 ET
+
+`1oh1designllc.com` serves the real site, deployed from the `deploy` branch.
+
+Hostinger support cleared the jammed domain job. The site had been down from
+roughly 08:20 to 22:25 across the two stuck attempts.
+
+Verified on the live domain, not assumed:
+
+- All six routes return 200, and `/fix-my-file` typed directly loads, so
+  `.htaccess` is in force.
+- An unknown address shows the 404 page.
+- `.htaccess` itself is not served (403).
+- `sitemap.xml` lists all six URLs on the live domain, `/fix-my-file`
+  included.
+- Archivo loads; the Hostinger Horizons template banner is gone.
+- A real submission through the live form arrived in the Formspree **Inbox**,
+  not Spam.
+- The Will It Print? hand-off works: `5.00 × 7.00 in` from the tool matched
+  the Postcard `5 × 7 in` option and filled the product, size and notes.
+- willitprint.io's deployed bundle now points at
+  `https://1oh1designllc.com/fix-my-file` and no longer references
+  `/fix.html`.
+
+Formspree project timezone set to America/New_York.
+
+### Still open
+
+- **Restrict Submissions to Domain** is deliberately NOT set. Setting it to
+  `1oh1designllc.com` would block the staging site, which is what caught the
+  honeypot bug that was sending every enquiry to spam. Worth keeping staging
+  usable; revisit if spam appears.
+- Test submissions are still in the Formspree inbox and can be deleted.
+- The old AI Builder placeholder survives on a temporary domain. It is the
+  only copy of the previous site and costs nothing to keep.
+
+### What to take from it
+
+Hostinger's domain-attach job failed twice on this account, once for 13
+hours. If it has to be done again, expect it to need support, and move the
+domain only once the destination is built and verified — which is what
+finally happened here.
