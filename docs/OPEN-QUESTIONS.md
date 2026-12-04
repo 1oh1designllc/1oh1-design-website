@@ -1,9 +1,9 @@
 # Open Questions
 
 ## Blocking launch
-- [ ] **Legal review of /privacy and /terms.** Both pages are now written and
-      live in the repo, drafted from Jude's own stated terms. They have NOT
-      been reviewed by a lawyer. Jude is arranging that. Hardest parts to get
+- [ ] **Legal review of /privacy and /terms.** Live and unreviewed, by
+      decision: Jude would rather have some protection than none while a
+      review is arranged, and review may take a while. Revisit, do not drop. Hardest parts to get
       right, worth pointing a reviewer at directly:
       - the no-fix-no-pay guarantee, and what "print-ready" commits him to
       - the liability cap at the job price, against the cost of a print run
@@ -32,8 +32,10 @@
       caught the honeypot bug. Set it only if spam actually appears.
 - [ ] **Submit the sitemap** at https://1oh1designllc.com/sitemap.xml to Google
       Search Console, so the pages get indexed.
-- [ ] **Have an answer ready for turnaround time.** It is deliberately not on
-      the page, but it is the first thing a customer with a deadline asks.
+- [ ] **Turnaround is 48 hours.** Decided 2026-12-03. Still not written on the
+      page — worth revisiting, since a stated 48 hours is a reason to choose
+      him over a printer's vague "we'll look at it", and the people arriving
+      from a failed print check are the ones with a deadline.
 - [ ] Delete the test submissions from the Formspree inbox.
 
 ## Content
