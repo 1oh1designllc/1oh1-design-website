@@ -45,13 +45,16 @@ const examples = [
     id: 'cmyk',
     problem: 'RGB artwork',
     tier: 'Fix my file · $49',
-    before: '/work/cmyk-before.png',
-    after: '/work/cmyk-after.png',
-    beforeCaption: 'RGB on screen',
-    afterCaption: 'Converted to CMYK, closer to what the press gives you',
+    // Drawn in CSS by ColorShift rather than loaded as artwork, so no
+    // before/after files are needed for this one.
+    render: 'colorShift',
+    before: null,
+    after: null,
+    beforeCaption: null,
+    afterCaption: null,
     explanation:
       'Screens light pixels up; ink sits on paper. The brightest screen colors have no ink equivalent, so an untouched RGB file comes back duller than it looked.',
-    note: 'Shown as a simulation. You are reading this on an RGB screen, so no image can show a true CMYK result.'
+    note: 'Shown as a simulation. You are reading this on an RGB screen, so nothing here can show a true CMYK result \u2014 the lower row is how far each colour has to move, not the exact ink.'
   }
 ];
 
@@ -95,6 +98,60 @@ const Pane = ({ kind, src, alt, caption, accent }) => {
   );
 };
 
+// Mirrors the "Why the colors shift" segment of tutorial video 01, down to the
+// swatch values, the row labels and the arrows between them: someone who
+// watches the video and clicks through should recognise the same picture.
+// Kept in CSS rather than an image on purpose -- these are flat colours, so a
+// screenshot would add a JPEG of a colour instead of the colour itself, and
+// the honesty note below applies either way.
+//
+// Pairs are the start and end of the animation in that segment's script.
+// If the video is re-cut, re-read them from
+// will-it-print-tutorials/video-01-rgb-cmyk/segments/03-shift.html.
+const SWATCHES = [
+  { name: 'electric blue', screen: '#0a5cff', print: '#4a6fa5' },
+  { name: 'neon green', screen: '#19ff5a', print: '#57ad6e' },
+  { name: 'hot pink', screen: '#ff2bbb', print: '#c45f98' }
+];
+
+const SwatchRow = ({ label, sub, tone, showNames }) => (
+  <div className="flex flex-col gap-3">
+    <div className="flex flex-col">
+      <span className="text-lg font-black tracking-tight text-foreground">{label}</span>
+      <span className="text-sm font-bold text-muted-foreground">{sub}</span>
+    </div>
+    <div className="grid grid-cols-3 gap-3">
+      {SWATCHES.map((s) => (
+        <div key={s.name} className="flex flex-col gap-2">
+          <div
+            className="w-full aspect-[5/3] border-2 border-foreground"
+            style={{ backgroundColor: s[tone] }}
+            role="img"
+            aria-label={`${s.name}, ${tone === 'screen' ? 'as it looks on screen' : 'as it prints'}`}
+          />
+          {showNames && (
+            <span className="text-xs font-bold text-muted-foreground text-center">{s.name}</span>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const ColorShift = () => (
+  <div className="flex flex-col gap-5">
+    <SwatchRow label="On screen" sub="RGB · vivid" tone="screen" />
+    <div className="grid grid-cols-3 gap-3" aria-hidden="true">
+      {SWATCHES.map((s) => (
+        <span key={s.name} className="text-center text-2xl font-black text-muted-foreground/60">
+          ↓
+        </span>
+      ))}
+    </div>
+    <SwatchRow label="In print" sub="CMYK · what ink can hit" tone="print" showNames />
+  </div>
+);
+
 const FixExamples = () => (
   <section className="py-24 bg-background">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -135,22 +192,26 @@ const FixExamples = () => (
               )}
             </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Pane
-                kind="Before"
-                src={example.before}
-                alt={`${example.problem}: ${example.beforeCaption}`}
-                caption={example.beforeCaption}
-                accent="bg-ink-m"
-              />
-              <Pane
-                kind="After"
-                src={example.after}
-                alt={`${example.problem} resolved: ${example.afterCaption}`}
-                caption={example.afterCaption}
-                accent="bg-ink-c"
-              />
-            </div>
+            {example.render === 'colorShift' ? (
+              <ColorShift />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <Pane
+                  kind="Before"
+                  src={example.before}
+                  alt={`${example.problem}: ${example.beforeCaption}`}
+                  caption={example.beforeCaption}
+                  accent="bg-ink-m"
+                />
+                <Pane
+                  kind="After"
+                  src={example.after}
+                  alt={`${example.problem} resolved: ${example.afterCaption}`}
+                  caption={example.afterCaption}
+                  accent="bg-ink-c"
+                />
+              </div>
+            )}
           </motion.article>
         ))}
       </div>
