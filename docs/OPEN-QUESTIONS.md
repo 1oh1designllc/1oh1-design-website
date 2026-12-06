@@ -24,18 +24,24 @@
       skipped entirely for this funnel.
 
 ## Do next
-- [ ] **Three before/after examples on /fix-my-file are labelled placeholders.**
-      This is the weakest thing a customer sees. The page asks someone to pay
-      $49 on the strength of work they cannot look at. Real artwork would do
-      more for conversion than anything else outstanding.
+- [ ] **The three before/after examples are still placeholders.** Now shown on
+      both the homepage and /fix-my-file, so this is the weakest thing a
+      customer sees on the page that asks for $49. Upload-only: drop the six
+      named files into apps/web/public/work/ and they appear on the next
+      deploy, no code change. Filenames in docs/WORK-ASSETS.md.
 - [ ] **Decide on "Restrict Submissions to Domain"** in the Formspree project.
       Left unset on purpose: it would block the staging site, which is what
       caught the honeypot bug. Set it only if spam actually appears.
 - [ ] Delete the test submissions from the Formspree inbox.
 
 ## Content
-- [ ] Before/after artwork for the three fix examples — Jude digging this out.
-      See docs/WORK-ASSETS.md for filenames and export notes.
+- [ ] Before/after artwork: match the treatment used in the tutorial videos,
+      for continuity between what someone watches and the page it sends them
+      to. Waiting on frames from the first video to copy the styling, and on
+      whether the markup is the tool's annotated preview or Jude's own.
+      First three videos cover the same three problems as the page examples
+      (bleed, low-res logo, RGB), so the page can lead with whichever video
+      is live.
 - [ ] Two client logos: permission not yet requested.
 - [ ] PAD WRK and the Fight Night kit are unfinished; add as case studies later.
 - [ ] **Embed the first tutorial video** once it is published. The channel

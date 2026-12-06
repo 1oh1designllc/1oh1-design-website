@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check, ShieldCheck, Trash2, MessageSquare, User } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
+import FixExamples from '../components/FixExamples.jsx';
 
 /**
  * The money page: where the Will It Print? "needs help" CTA should land.
@@ -411,6 +412,13 @@ const FixMyFilePage = () => {
             </p>
           </div>
         </section>
+
+        {/* Proof before the ask. This section was on the homepage only, but
+            most visitors arrive here straight from a failed check on Will It
+            Print? and never see the homepage -- so the one page that asks for
+            $49 was the one page with nothing to show for it. It sits above
+            the form deliberately: see the work, then decide. */}
+        <FixExamples />
 
         <section id="send" className="py-24 bg-muted scroll-mt-24">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
