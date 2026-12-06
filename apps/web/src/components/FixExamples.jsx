@@ -4,10 +4,14 @@ import { motion } from 'framer-motion';
 /**
  * Before/after proof for the file-fix offer.
  *
- * Each example carries `before` and `after` image paths. While those are null a
- * labelled placeholder renders in their place, so the layout is real and
- * swapping in artwork later is just filling in two paths per example. Put the
- * files in public/work/ and reference them as "/work/<name>".
+ * Each example points at the artwork it expects in public/work/. Until a file
+ * is actually there the pane falls back to a labelled placeholder, so adding
+ * the real thing is purely an upload -- drop the correctly named file in and
+ * the page picks it up on the next deploy, with no code change.
+ *
+ * Filenames are fixed by that contract and are listed in docs/WORK-ASSETS.md.
+ * Renaming one here means renaming the file too, or the pane silently falls
+ * back to the placeholder.
  *
  * Keep `note` filled on any example whose image is a simulation rather than a
  * straight render of the file, so the page never implies more than it shows.
@@ -17,8 +21,8 @@ const examples = [
     id: 'bleed',
     problem: 'No bleed',
     tier: 'Fix my file · $49',
-    before: null,
-    after: null,
+    before: '/work/bleed-before.png',
+    after: '/work/bleed-after.png',
     beforeCaption: 'Art stops at the trim line',
     afterCaption: 'Art extended 1/8 in past trim, crop marks added',
     explanation:
@@ -29,8 +33,8 @@ const examples = [
     id: 'lowres',
     problem: 'Low-resolution logo',
     tier: 'Design work · from $75',
-    before: null,
-    after: null,
+    before: '/work/lowres-before.png',
+    after: '/work/lowres-after.png',
     beforeCaption: '72 dpi web logo enlarged to print size',
     afterCaption: 'Redrawn as clean vector, sharp at any size',
     explanation:
@@ -41,8 +45,8 @@ const examples = [
     id: 'cmyk',
     problem: 'RGB artwork',
     tier: 'Fix my file · $49',
-    before: null,
-    after: null,
+    before: '/work/cmyk-before.png',
+    after: '/work/cmyk-after.png',
     beforeCaption: 'RGB on screen',
     afterCaption: 'Converted to CMYK, closer to what the press gives you',
     explanation:
@@ -60,24 +64,36 @@ const Placeholder = ({ kind }) => (
   </div>
 );
 
-const Pane = ({ kind, src, alt, caption, accent }) => (
-  <figure className="m-0 flex flex-col gap-3">
-    <figcaption className="flex items-center gap-2">
-      <span className={`inline-block w-3 h-3 border-2 border-foreground ${accent}`} aria-hidden="true" />
-      <span className="text-xs font-bold uppercase tracking-widest">{kind}</span>
-    </figcaption>
-    {src ? (
-      <img
-        src={src}
-        alt={alt}
-        className="w-full aspect-[4/3] object-contain border-2 border-foreground bg-white"
-      />
-    ) : (
-      <Placeholder kind={kind} />
-    )}
-    <p className="text-sm text-muted-foreground leading-snug">{caption}</p>
-  </figure>
-);
+// Falls back to the placeholder if the file is not there yet, so artwork can
+// be added by dropping correctly named files into public/work/ with no code
+// change. A missing image shows the placeholder rather than a broken-image
+// icon, which means a half-finished upload never looks like a bug on a live
+// page someone is being asked to pay from.
+const Pane = ({ kind, src, alt, caption, accent }) => {
+  const [failed, setFailed] = React.useState(false);
+  React.useEffect(() => setFailed(false), [src]);
+  const showImage = src && !failed;
+
+  return (
+    <figure className="m-0 flex flex-col gap-3">
+      <figcaption className="flex items-center gap-2">
+        <span className={`inline-block w-3 h-3 border-2 border-foreground ${accent}`} aria-hidden="true" />
+        <span className="text-xs font-bold uppercase tracking-widest">{kind}</span>
+      </figcaption>
+      {showImage ? (
+        <img
+          src={src}
+          alt={alt}
+          onError={() => setFailed(true)}
+          className="w-full aspect-[4/3] object-contain border-2 border-foreground bg-white"
+        />
+      ) : (
+        <Placeholder kind={kind} />
+      )}
+      <p className="text-sm text-muted-foreground leading-snug">{caption}</p>
+    </figure>
+  );
+};
 
 const FixExamples = () => (
   <section className="py-24 bg-background">
