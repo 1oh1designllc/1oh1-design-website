@@ -51,6 +51,10 @@ const Footer = () => {
             </Link>
           </div>
 
+          {/* Real destinations only. The Horizons export linked Instagram,
+              LinkedIn and Dribbble at those sites' own home pages rather than
+              any 1OH1 profile, which is worse than having no icons at all, so
+              they came out. Add one back only when the account exists. */}
           <div className="flex justify-center md:justify-end gap-4">
             <a
               href="https://willitprint.io"
@@ -59,6 +63,14 @@ const Footer = () => {
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
             >
               Will It Print?
+            </a>
+            <a
+              href="https://www.youtube.com/@1OH1Design"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+            >
+              YouTube
             </a>
           </div>
         </div>

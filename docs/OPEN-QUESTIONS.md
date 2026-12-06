@@ -17,10 +17,11 @@
       Must be added to the Privacy Policy when they go live: the MailerLite
       newsletter, and analytics of any kind. The site runs neither today and
       the policy says so.
-- [ ] **Real social URLs**, or leave them off. The export pointed the Instagram,
-      LinkedIn and Dribbble icons at those sites' home pages rather than Jude's
-      profiles, so the icons are gone for now. There is a ONE ZERO ONE Instagram
-      (@onezeroone.store) but no known 1OH1 Design account.
+- [ ] **LinkedIn account** for 1OH1 Design, to sit alongside YouTube. The
+      buyers for a $49 fix and retainer work are marketing managers, print
+      buyers and agencies, and that is where they are. Instagram deliberately
+      skipped for now (designers watching designers), Dribbble and Behance
+      skipped entirely for this funnel.
 
 ## Do next
 - [ ] **Three before/after examples on /fix-my-file are labelled placeholders.**
@@ -41,12 +42,22 @@
       See docs/WORK-ASSETS.md for filenames and export notes.
 - [ ] Two client logos: permission not yet requested.
 - [ ] PAD WRK and the Fight Night kit are unfinished; add as case studies later.
-- [ ] Tutorial videos: in progress, no home on the site yet.
+- [ ] **Embed the first tutorial video** once it is published. The channel
+      exists and is linked in the footer; nothing is uploaded yet.
+      Channel: https://www.youtube.com/@1OH1Design
+      Channel ID: UC8kRrP3MVF_K5ULBZg9Zt0Q
+      Feed: https://www.youtube.com/feeds/videos.xml?channel_id=UC8kRrP3MVF_K5ULBZg9Zt0Q
+      The channel ID is what an auto-updating list of videos would read, if
+      the site ever shows more than one.
 
 ## Confirm
 - [ ] Nothing outstanding.
 
 ## Settled
+- YouTube channel created: @1OH1Design, linked from the footer. Chosen as the
+  primary channel because it is the only one that is also a search engine --
+  "why did my file print blurry" keeps finding a video for years -- and
+  because it gives an embeddable player for the site.
 - Google Search Console verified (HTML file method -- the token file lives at
   apps/web/public/googlec1caebfec87a243a.html and must not be deleted) and
   the sitemap submitted, 2026-12-04.
