@@ -21,7 +21,7 @@ const CONTACT_EMAIL = 'info@1oh1designllc.com';
 const steps = [
   { number: '01', title: 'Send the file', description: 'Fill in the form below with a link to your artwork and what you are printing.' },
   { number: '02', title: 'I confirm the price', description: 'I open it, find what is wrong, and email you back what it costs. Usually the flat $49.' },
-  { number: '03', title: 'Get a print-ready PDF', description: 'Pay the Stripe link, and the fixed file comes back with a short note on what was wrong.' }
+  { number: '03', title: 'Get a print-ready PDF', description: 'Pay the Stripe link, and the fixed file usually comes back within 48 hours, with a short note on what was wrong.' }
 ];
 
 const trust = [
@@ -365,7 +365,7 @@ const FixMyFilePage = () => {
                   <ArrowRight className="w-5 h-5" aria-hidden="true" />
                 </button>
                 <p className="text-muted-foreground">
-                  Flat <strong className="text-foreground">$49</strong>, and you see the price before anything starts.
+                  Flat <strong className="text-foreground">$49</strong>, usually back within <strong className="text-foreground">48 hours</strong>, and you see the price before anything starts.
                 </p>
               </div>
             </div>

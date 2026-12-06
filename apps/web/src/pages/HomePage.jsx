@@ -228,7 +228,7 @@ const HomePage = () => {
             >
               <h2 className="mb-6">Need a file fixed?</h2>
               <p className="text-lg text-muted-foreground mb-10">
-                A flat $49: bleed, crop marks, RGB to CMYK, resizing, and a press-ready PDF back with a short note on what was wrong. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay. Need the design work too? Basic design starts at $75, custom projects at $200, and logo work at $450.
+                A flat $49: bleed, crop marks, RGB to CMYK, resizing, and a press-ready PDF back, usually within 48 hours, with a short note on what was wrong. If I cannot make your file print-ready for the size and printer specs you gave me, you don&apos;t pay. Need the design work too? Basic design starts at $75, custom projects at $200, and logo work at $450.
               </p>
               <Link
                 to="/fix-my-file"

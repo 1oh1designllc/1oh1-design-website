@@ -9,10 +9,13 @@ import LegalLayout, { Section, P, List } from '../components/LegalLayout.jsx';
  * on custom work.
  *
  * Sections a lawyer should look at hardest: the guarantee, the liability cap,
- * and the Will It Print? disclaimer. Also unconfirmed: turnaround time, and
- * whether the guarantee still stands under the flat $49.
+ * and the Will It Print? disclaimer.
+ *
+ * Change the LAST_UPDATED date below whenever the terms themselves change.
+ * A legal page that quietly changes under an old date is worse than one that
+ * is out of date honestly.
  */
-const LAST_UPDATED = 'November 30, 2026';
+const LAST_UPDATED = 'December 6, 2026';
 
 const TermsPage = () => (
   <LegalLayout
@@ -142,8 +145,9 @@ const TermsPage = () => (
           I am not responsible for your printer&apos;s work, their schedule, or their mistakes.
         </li>
         <li>
-          I cannot guarantee a turnaround unless I have agreed one with you in writing for your specific
-          job.
+          Most files come back within 48 hours and the site says so, but that is my normal pace rather
+          than a promise. I cannot guarantee a turnaround unless I have agreed one with you in writing
+          for your specific job.
         </li>
       </List>
     </Section>

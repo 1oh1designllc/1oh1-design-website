@@ -31,10 +31,6 @@
 - [ ] **Decide on "Restrict Submissions to Domain"** in the Formspree project.
       Left unset on purpose: it would block the staging site, which is what
       caught the honeypot bug. Set it only if spam actually appears.
-- [ ] **Turnaround is 48 hours.** Decided 2026-12-03. Still not written on the
-      page — worth revisiting, since a stated 48 hours is a reason to choose
-      him over a printer's vague "we'll look at it", and the people arriving
-      from a failed print check are the ones with a deadline.
 - [ ] Delete the test submissions from the Formspree inbox.
 
 ## Content
@@ -54,6 +50,12 @@
 - [ ] Nothing outstanding.
 
 ## Settled
+- Turnaround is 48 hours, and the site says so -- worded "usually within 48
+  hours" on the homepage and /fix-my-file, not as a guarantee. The Terms
+  disclaim guaranteed turnarounds unless agreed in writing per job, so a flat
+  promise on the page would have contradicted them, and a hard deadline is
+  risky for a one-person shop working evenings. The Terms now name the 48
+  hours as normal pace rather than staying silent about a claim the site makes.
 - YouTube channel created: @1OH1Design, linked from the footer. Chosen as the
   primary channel because it is the only one that is also a search engine --
   "why did my file print blurry" keeps finding a video for years -- and
