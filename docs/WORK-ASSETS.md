@@ -14,8 +14,8 @@ Two of the three examples need no artwork, because they are drawn in the page:
 - RGB/CMYK, by the ColorShift component, mirroring the "Why the colors shift"
   segment of tutorial video 01 -- same swatch values, row labels and arrows.
   Flat colour is better served by the colour itself than by a JPEG of it.
-- Low resolution, by the Resolution component, reusing the geometry of the
-  "72 vs 300" segment of tutorial video 02. A screenshot of a pixelated circle
+- Low resolution, by the Resolution component, reusing the pixel grid of the
+  "You can't enlarge your way out" segment of tutorial video 02. A screenshot of a pixelated circle
   gets resampled by the browser at whatever width the pane happens to be, which
   softens the very blocks that are the point.
 

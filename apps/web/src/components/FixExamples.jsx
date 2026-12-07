@@ -156,23 +156,30 @@ const ColorShift = () => (
   </div>
 );
 
-// Mirrors the "72 vs 300" segment of tutorial video 02, reusing that segment's
-// geometry exactly: the same magenta circle, the same pixel grid, the same
-// pairing of a blocky version against a smooth one. Someone who watches the
-// resolution video and clicks through should recognise the picture.
+// Mirrors tutorial video 02: the same magenta circle, the same pixel grid, the
+// same pairing of a blocky version against a smooth one, so someone who watches
+// the resolution video and clicks through recognises the picture.
+//
+// The grid is the one from the "You can't enlarge your way out" segment
+// (05-enlarge.html), not the coarser one in 02-screen-vs-press.html. Both are
+// in the video; this one is rounder, so the two panes read as the same circle
+// at two resolutions rather than as two different shapes, and it is the segment
+// about enlarging, which is what the Before caption describes. If the video is
+// re-cut, re-read the formula from that segment's inline script.
 //
 // Kept in SVG rather than an image because a screenshot of a pixelated circle
 // gets resampled by the browser at whatever width the pane happens to be, which
-// softens the very blocks that are the point. If the video is re-cut, re-read
-// these from will-it-print-tutorials/video-02-300-dpi/segments/02-screen-vs-press.html.
-const PIXEL_ROWS = [
-  { y: 30, xs: [120, 170] },
-  { y: 80, xs: [70, 120, 170, 220] },
-  { y: 130, xs: [20, 70, 120, 170, 220, 270] },
-  { y: 180, xs: [20, 70, 120, 170, 220, 270] },
-  { y: 230, xs: [70, 120, 170, 220] },
-  { y: 280, xs: [120, 170] }
-];
+// softens the very blocks that are the point.
+const PIXEL_CELL = 48;
+const PIXEL_SPAN = 7;
+const PIXEL_MID = (PIXEL_SPAN - 1) / 2;
+const PIXEL_RADIUS = 3.3;
+
+const PIXELS = Array.from({ length: PIXEL_SPAN }, (_, row) =>
+  Array.from({ length: PIXEL_SPAN }, (_, col) => ({ row, col }))
+)
+  .flat()
+  .filter(({ row, col }) => Math.hypot(col - PIXEL_MID, row - PIXEL_MID) <= PIXEL_RADIUS);
 
 const SMOOTH_CIRCLE =
   'M170 40 C245 40 300 95 300 170 C300 245 245 300 170 300 C95 300 40 245 40 170 C40 95 95 40 170 40 Z';
@@ -212,10 +219,16 @@ const Resolution = () => (
         aria-hidden="true"
         focusable="false"
       >
-        <g fill="currentColor">
-          {PIXEL_ROWS.flatMap((row) =>
-            row.xs.map((x) => <rect key={`${row.y}-${x}`} x={x} y={row.y} width="50" height="50" />)
-          )}
+        <g fill="currentColor" transform="translate(2 2)">
+          {PIXELS.map(({ row, col }) => (
+            <rect
+              key={`${row}-${col}`}
+              x={col * PIXEL_CELL}
+              y={row * PIXEL_CELL}
+              width={PIXEL_CELL}
+              height={PIXEL_CELL}
+            />
+          ))}
         </g>
       </svg>
     </DrawnPane>
