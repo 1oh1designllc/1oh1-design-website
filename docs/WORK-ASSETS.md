@@ -6,14 +6,21 @@ is served at the live domain, and these are internal notes.)
 Drop the real exports here, then set `before` and `after` in
 src/components/FixExamples.jsx to "/work/<filename>".
 
-Expected, one pair per example:
+Expected, one pair:
 - bleed-before.png      / bleed-after.png
-- lowres-before.png     / lowres-after.png
 
-The RGB/CMYK example needs no artwork. It is drawn in CSS by the ColorShift
-component, mirroring the "Why the colors shift" segment of tutorial video 01 --
-same swatch values, row labels and arrows. Flat colour is better served by the
-colour itself than by a JPEG of it.
+Two of the three examples need no artwork, because they are drawn in the page:
+
+- RGB/CMYK, by the ColorShift component, mirroring the "Why the colors shift"
+  segment of tutorial video 01 -- same swatch values, row labels and arrows.
+  Flat colour is better served by the colour itself than by a JPEG of it.
+- Low resolution, by the Resolution component, reusing the geometry of the
+  "72 vs 300" segment of tutorial video 02. A screenshot of a pixelated circle
+  gets resampled by the browser at whatever width the pane happens to be, which
+  softens the very blocks that are the point.
+
+To replace either with photographs instead, delete that example's `render` key
+in FixExamples.jsx and drop <id>-before.png / <id>-after.png in here.
 
 Notes
 - PNG or JPG, roughly 1600px on the long edge, rendered at the same crop and

@@ -33,13 +33,17 @@ const examples = [
     id: 'lowres',
     problem: 'Low-resolution logo',
     tier: 'Design work · from $75',
-    before: '/work/lowres-before.png',
-    after: '/work/lowres-after.png',
-    beforeCaption: '72 dpi web logo enlarged to print size',
-    afterCaption: 'Redrawn as clean vector, sharp at any size',
+    // Drawn in CSS/SVG by Resolution rather than loaded as artwork. To go back
+    // to photographs instead, delete the `render` key and drop the two files
+    // named in docs/WORK-ASSETS.md into public/work/.
+    render: 'resolution',
+    before: null,
+    after: null,
+    beforeCaption: null,
+    afterCaption: null,
     explanation:
-      'A logo pulled off a website has no detail to enlarge. Scaling it up cannot invent edges, so it has to be redrawn rather than adjusted.',
-    note: null
+      'A logo pulled off a website has no detail to enlarge. Upscaling guesses at pixels rather than adding any, so the edges stay soft however big you make it. It has to be redrawn rather than adjusted.',
+    note: 'Drawn at an exaggerated scale so the blocks are visible on screen. A real 72 dpi logo at print size looks softer and blurrier than this rather than squarer.'
   },
   {
     id: 'cmyk',
@@ -152,6 +156,87 @@ const ColorShift = () => (
   </div>
 );
 
+// Mirrors the "72 vs 300" segment of tutorial video 02, reusing that segment's
+// geometry exactly: the same magenta circle, the same pixel grid, the same
+// pairing of a blocky version against a smooth one. Someone who watches the
+// resolution video and clicks through should recognise the picture.
+//
+// Kept in SVG rather than an image because a screenshot of a pixelated circle
+// gets resampled by the browser at whatever width the pane happens to be, which
+// softens the very blocks that are the point. If the video is re-cut, re-read
+// these from will-it-print-tutorials/video-02-300-dpi/segments/02-screen-vs-press.html.
+const PIXEL_ROWS = [
+  { y: 30, xs: [120, 170] },
+  { y: 80, xs: [70, 120, 170, 220] },
+  { y: 130, xs: [20, 70, 120, 170, 220, 270] },
+  { y: 180, xs: [20, 70, 120, 170, 220, 270] },
+  { y: 230, xs: [70, 120, 170, 220] },
+  { y: 280, xs: [120, 170] }
+];
+
+const SMOOTH_CIRCLE =
+  'M170 40 C245 40 300 95 300 170 C300 245 245 300 170 300 C95 300 40 245 40 170 C40 95 95 40 170 40 Z';
+
+// Same chrome as Pane -- accent chip, labelled kind, bordered 4:3 stage,
+// caption underneath -- so this row lines up with the image-backed rows above
+// it instead of looking like a different section.
+const DrawnPane = ({ kind, accent, caption, label, children }) => (
+  <figure className="m-0 flex flex-col gap-3">
+    <figcaption className="flex items-center gap-2">
+      <span className={`inline-block w-3 h-3 border-2 border-foreground ${accent}`} aria-hidden="true" />
+      <span className="text-xs font-bold uppercase tracking-widest">{kind}</span>
+    </figcaption>
+    <div
+      className="w-full aspect-[4/3] border-2 border-foreground bg-white flex items-center justify-center p-6"
+      role="img"
+      aria-label={label}
+    >
+      {children}
+    </div>
+    <p className="text-sm text-muted-foreground leading-snug">{caption}</p>
+  </figure>
+);
+
+const Resolution = () => (
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <DrawnPane
+      kind="Before"
+      accent="bg-ink-m"
+      caption="72 dpi web logo enlarged to print size"
+      label="A circle made of large visible square pixels, with stepped edges"
+    >
+      <svg
+        viewBox="0 0 340 340"
+        shapeRendering="crispEdges"
+        className="h-full w-auto max-w-full text-ink-m"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g fill="currentColor">
+          {PIXEL_ROWS.flatMap((row) =>
+            row.xs.map((x) => <rect key={`${row.y}-${x}`} x={x} y={row.y} width="50" height="50" />)
+          )}
+        </g>
+      </svg>
+    </DrawnPane>
+    <DrawnPane
+      kind="After"
+      accent="bg-ink-c"
+      caption="Redrawn as clean vector, sharp at any size"
+      label="The same circle with a smooth continuous edge"
+    >
+      <svg
+        viewBox="0 0 340 340"
+        className="h-full w-auto max-w-full text-ink-m"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={SMOOTH_CIRCLE} fill="currentColor" />
+      </svg>
+    </DrawnPane>
+  </div>
+);
+
 const FixExamples = () => (
   <section className="py-24 bg-background">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -194,6 +279,8 @@ const FixExamples = () => (
 
             {example.render === 'colorShift' ? (
               <ColorShift />
+            ) : example.render === 'resolution' ? (
+              <Resolution />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <Pane
