@@ -9,9 +9,10 @@ import Footer from '../components/Footer.jsx';
 // Confirmed by Jude: 20+ years in printing and copy, starting at FedEx Kinko's.
 const YEARS_IN_PRINT = 20;
 
-// Portrait of Jude. Null renders a placeholder slot; set this to the image path
-// once there is a photo worth using, e.g. '/work/jude.jpg'.
-const PORTRAIT = null;
+// Portrait of Jude. Null renders a placeholder slot. Black and white with one
+// yellow accent, per 1oh1-brand/brand-kit/PHOTOGRAPHY.md (source file in
+// 1oh1-brand/photos/jude-about-coffee.jpg).
+const PORTRAIT = '/work/jude-about.jpg';
 
 const AboutPage = () => {
   // What actually sinks a print job. Jude's stated expertise is print
@@ -97,7 +98,9 @@ const AboutPage = () => {
                 {PORTRAIT ? (
                   <img
                     src={PORTRAIT}
-                    alt="Jude, founder of 1OH1 Design LLC"
+                    alt="Jude, founder of 1OH1 Design LLC, having coffee at a cafe"
+                    width={900}
+                    height={1125}
                     className="w-full aspect-[4/5] object-cover border-2 border-foreground"
                   />
                 ) : (

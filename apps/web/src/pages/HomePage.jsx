@@ -47,7 +47,7 @@ const HomePage = () => {
         <section className="relative overflow-hidden py-28 md:py-36">
           <div className="absolute inset-0 bg-black" />
 
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-12 md:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -80,6 +80,25 @@ const HomePage = () => {
                 </Link>
               </div>
             </motion.div>
+
+            {/* Black and white with a cyan sky, per 1oh1-brand/brand-kit/PHOTOGRAPHY.md
+                (source: 1oh1-brand/photos/jude-hero-wall.jpg). The brand's 2px
+                black border is drawn in white here because the hero is black. */}
+            <motion.figure
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="m-0 w-full max-w-sm md:max-w-none justify-self-start md:justify-self-end"
+            >
+              <img
+                src="/work/jude-hero.jpg"
+                alt="Jude, founder of 1OH1 Design LLC, leaning on a stone wall"
+                width={900}
+                height={1350}
+                fetchPriority="high"
+                className="w-full aspect-[4/5] md:aspect-[2/3] object-cover object-[50%_70%] md:object-center border-2 border-white"
+              />
+            </motion.figure>
           </div>
         </section>
 
