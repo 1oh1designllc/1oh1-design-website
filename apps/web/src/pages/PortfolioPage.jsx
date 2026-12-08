@@ -56,6 +56,56 @@ const PortfolioPage = () => {
           caption: 'Shoulder detail'
         }
       ]
+    },
+    {
+      // A self-directed concept piece, not delivered client work. The copy says
+      // so plainly, in the first line of the description and in the category
+      // label, because a portfolio that implies a client who has not signed off
+      // is the one claim here that could actually cost Jude something.
+      //
+      // The two logo tiles are the founder's raster drafts, captioned as drafts.
+      // They are the starting point the concept works from, not output. When a
+      // vector rebuild exists, those tiles gain their "after" and the wording
+      // about the rebuild can change.
+      id: 'my-plantyhood',
+      title: 'MY PLANTYHOOD',
+      category: 'Brand identity · concept',
+      description:
+        'A self-directed concept for a New Jersey plant and botanical-art business. Starting from the founder’s own draft logos, I set the colors and type, and designed the print and social pieces a small plant business actually hands out.',
+      roles: ['Brand system', 'Print collateral', 'Brand kit', 'Concept work'],
+      link: null,
+      images: [
+        {
+          src: asset('/work/plantyhood/character-mark.webp'),
+          alt: 'Character mark: the founder holding a smiling potted plant inside a green ring with the business name arched above',
+          caption: 'Character mark — founder’s draft'
+        },
+        {
+          src: asset('/work/plantyhood/product-mark.webp'),
+          alt: 'Product mark: three smiling terracotta pots inside a green ring with the business name arched above',
+          caption: 'Product mark — founder’s draft'
+        },
+        {
+          src: asset('/work/plantyhood/palette.webp'),
+          alt: 'Nine-swatch palette: creams, three greens, terracotta, mustard and two browns, each labelled with its hex value',
+          caption: 'Palette'
+        },
+        {
+          src: asset('/work/plantyhood/care-card.webp'),
+          alt: 'Plant care card, 2 by 3.5 inches, front and back: plant name and logo on cream, care instructions on green',
+          caption: 'Plant care card'
+        },
+        {
+          src: asset('/work/plantyhood/business-card.webp'),
+          alt: 'Business card on cream with the product mark, and three round sticker designs below it',
+          caption: 'Business card and stickers'
+        },
+        {
+          src: asset('/work/plantyhood/brand-kit.webp'),
+          alt: 'Three pages from the brand kit: the cover, the type specimen and the color bar',
+          caption: 'Brand identity kit'
+        }
+      ]
     }
   ];
 
