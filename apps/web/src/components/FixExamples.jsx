@@ -21,13 +21,17 @@ const examples = [
     id: 'bleed',
     problem: 'No bleed',
     tier: 'Fix my file · $49',
-    before: '/work/bleed-before.png',
-    after: '/work/bleed-after.png',
-    beforeCaption: 'Art stops at the trim line',
-    afterCaption: 'Art extended 1/8 in past trim, crop marks added',
+    // Drawn in SVG by Bleed. To use photographs of a real job instead, delete
+    // the `render` key and drop the two files named in docs/WORK-ASSETS.md
+    // into public/work/.
+    render: 'bleed',
+    before: null,
+    after: null,
+    beforeCaption: null,
+    afterCaption: null,
     explanation:
       'Cutting is never exact to the millimetre. Without bleed, a blade landing a hair outside the trim leaves a white sliver down the edge of every piece in the run.',
-    note: null
+    note: 'Drawn at an exaggerated scale. A real drift is a fraction of a millimetre — enough to see on the finished piece, too small to draw.'
   },
   {
     id: 'lowres',
@@ -187,14 +191,14 @@ const SMOOTH_CIRCLE =
 // Same chrome as Pane -- accent chip, labelled kind, bordered 4:3 stage,
 // caption underneath -- so this row lines up with the image-backed rows above
 // it instead of looking like a different section.
-const DrawnPane = ({ kind, accent, caption, label, children }) => (
+const DrawnPane = ({ kind, accent, caption, label, surface = 'bg-white', children }) => (
   <figure className="m-0 flex flex-col gap-3">
     <figcaption className="flex items-center gap-2">
       <span className={`inline-block w-3 h-3 border-2 border-foreground ${accent}`} aria-hidden="true" />
       <span className="text-xs font-bold uppercase tracking-widest">{kind}</span>
     </figcaption>
     <div
-      className="w-full aspect-[4/3] border-2 border-foreground bg-white flex items-center justify-center p-6"
+      className={`w-full aspect-[4/3] border-2 border-foreground ${surface} flex items-center justify-center p-6`}
       role="img"
       aria-label={label}
     >
@@ -250,6 +254,89 @@ const Resolution = () => (
   </div>
 );
 
+// Mirrors the "Why 'just to the edge' fails" segment of tutorial video 03:
+// the same pair of strips, the same dashed trim line, the same drifting blade
+// in the same place on both sides, so the only difference between the panes is
+// how far the artwork runs. The before/after inks happen to match the chips the
+// section already uses -- magenta for before, cyan for after.
+//
+// The blade red is content colour, not a brand token: it marks the cut that went
+// wrong, and brand/BRAND.md in the tutorials repo explains why teaching colours
+// are not synced to the palette. Re-read the geometry from that segment if the
+// video is re-cut.
+const BLADE = '#D43A2F';
+
+const BleedStrip = ({ artWidth, artFill, label, labelX, labelFill, driftLabel, cropMarks }) => (
+  <svg viewBox="0 0 620 250" className="h-full w-full" aria-hidden="true" focusable="false">
+    <rect x="40" y="55" width={artWidth} height="140" fill={artFill} />
+    {artWidth < 400 && (
+      <rect x="370" y="55" width="70" height="140" fill="#fff" stroke="#E0E0DB" strokeWidth="1" />
+    )}
+    <line x1="370" y1="40" x2="370" y2="210" stroke="currentColor" strokeWidth="3" strokeDasharray="10 7" />
+    {cropMarks && (
+      <g stroke="currentColor" strokeWidth="3">
+        <line x1="370" y1="12" x2="370" y2="42" />
+        <line x1="370" y1="208" x2="370" y2="238" />
+      </g>
+    )}
+    <line x1="440" y1="30" x2="440" y2="220" stroke={BLADE} strokeWidth="4" />
+    {/* with crop marks drawn at the trim, the label moves aside so the tick
+        does not run through it */}
+    <text
+      x={cropMarks ? 358 : 370}
+      y="30"
+      textAnchor={cropMarks ? 'end' : 'middle'}
+      fontWeight="700"
+      fontSize="19"
+      fill="currentColor"
+    >
+      trim
+    </text>
+    <text x="455" y="30" fontWeight="800" fontSize="19" fill={BLADE}>{driftLabel}</text>
+    <text x={labelX} y={artWidth < 400 ? 235 : 128} textAnchor="middle" fontWeight="800" fontSize="20" fill={labelFill}>
+      {label}
+    </text>
+  </svg>
+);
+
+const Bleed = () => (
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <DrawnPane
+      kind="Before"
+      accent="bg-ink-m"
+      surface="bg-muted"
+      caption="Art stops at the trim line"
+      label="Artwork ending at the trim line, with the blade landing outside it and leaving bare paper"
+    >
+      <BleedStrip
+        artWidth={330}
+        artFill="#EC008C"
+        label="white sliver"
+        labelX={405}
+        labelFill="#B9791C"
+        driftLabel="cut drifts out"
+      />
+    </DrawnPane>
+    <DrawnPane
+      kind="After"
+      accent="bg-ink-c"
+      surface="bg-muted"
+      caption="Art extended 1/8 in past trim, crop marks added"
+      label="The same artwork running past the trim line, so the same drifting blade still cuts through ink"
+    >
+      <BleedStrip
+        artWidth={490}
+        artFill="#00AEEF"
+        label="bleed"
+        labelX={500}
+        labelFill="#fff"
+        driftLabel="same drift"
+        cropMarks
+      />
+    </DrawnPane>
+  </div>
+);
+
 const FixExamples = () => (
   <section className="py-24 bg-background">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -294,6 +381,8 @@ const FixExamples = () => (
               <ColorShift />
             ) : example.render === 'resolution' ? (
               <Resolution />
+            ) : example.render === 'bleed' ? (
+              <Bleed />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <Pane

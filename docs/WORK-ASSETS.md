@@ -6,14 +6,13 @@ is served at the live domain, and these are internal notes.)
 Drop the real exports here, then set `before` and `after` in
 src/components/FixExamples.jsx to "/work/<filename>".
 
-Expected, one pair:
-- bleed-before.png      / bleed-after.png
-
-Two of the three examples need no artwork, because they are drawn in the page:
+No pairs are outstanding. All three examples are drawn in the page:
 
 - RGB/CMYK, by the ColorShift component, mirroring the "Why the colors shift"
   segment of tutorial video 01 -- same swatch values, row labels and arrows.
   Flat colour is better served by the colour itself than by a JPEG of it.
+- No bleed, by the Bleed component, reusing the strips from the "Why 'just to
+  the edge' fails" segment of tutorial video 03.
 - Low resolution, by the Resolution component, reusing the pixel grid of the
   "You can't enlarge your way out" segment of tutorial video 02. A screenshot of a pixelated circle
   gets resampled by the browser at whatever width the pane happens to be, which

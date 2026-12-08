@@ -7,6 +7,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Logo from '../components/Logo.jsx';
 import FixExamples from '../components/FixExamples.jsx';
+import TutorialVideos from '../components/TutorialVideos.jsx';
 
 const HomePage = () => {
   const principles = [
@@ -216,6 +217,9 @@ const HomePage = () => {
         </section>
 
         <FixExamples />
+
+        {/* Renders nothing until a video is published — see src/data/videos.js */}
+        <TutorialVideos />
 
         <section className="py-24 bg-muted">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -106,6 +106,32 @@ const PortfolioPage = () => {
           caption: 'Brand identity kit'
         }
       ]
+    },
+    {
+      // DRAFT — not on the live page until it has artwork. To finish it:
+      // capture the six screens listed below from willitprint.io, save them to
+      // public/work/will-it-print/ as WebP, fill `images`, and delete `draft`.
+      //
+      // Copy deliberately leads on the print judgement rather than the build.
+      // A prospect does not care that it is a React app; they care that the
+      // person who made it knew which checks to run.
+      draft: true,
+      id: 'will-it-print',
+      title: 'WILL IT PRINT?',
+      category: 'Product · free tool',
+      description:
+        'A free preflight checker I built and run at willitprint.io. It opens artwork in the browser, checks it against what a press actually needs — bleed, resolution, color mode, fonts, trim — and says in plain English what would go wrong and why. Nothing is uploaded; the file never leaves the machine it is checked on.',
+      roles: ['Product design', 'Preflight logic', 'Plain-English reporting', 'Built and maintained'],
+      link: { href: 'https://willitprint.io', label: 'willitprint.io' },
+      images: [
+        // Suggested six, in this order:
+        //   1. the drop zone / empty state        — 'Start screen'
+        //   2. a passing report                    — 'A file that will print'
+        //   3. a failing report with the reasons   — 'A file that will not'
+        //   4. one check explained in detail       — 'Why it failed'
+        //   5. the size and printer spec picker    — 'Checking against real specs'
+        //   6. the hand-off to Fix my file         — 'When it needs a person'
+      ]
     }
   ];
 
@@ -136,10 +162,15 @@ const PortfolioPage = () => {
               </p>
             </motion.div>
 
+            {/* draft: true keeps an entry in the repo but off the live page.
+                A project block with no artwork reads as unfinished, so the
+                flag comes off in the same commit that adds its tiles. */}
             <div className="flex flex-col gap-20">
-              {projects.map((project) => (
-                <CaseStudy key={project.id} project={project} />
-              ))}
+              {projects
+                .filter((project) => !project.draft)
+                .map((project) => (
+                  <CaseStudy key={project.id} project={project} />
+                ))}
             </div>
           </div>
         </section>
