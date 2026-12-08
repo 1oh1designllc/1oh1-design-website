@@ -67,7 +67,7 @@ const HomePage = () => {
                   href="https://willitprint.io"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 font-bold text-lg hover:bg-gray-200 active:scale-95 transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 font-bold text-lg hover:bg-white/85 active:scale-95 transition-all duration-200"
                 >
                   Check your file free
                   <ArrowRight className="w-5 h-5" />
