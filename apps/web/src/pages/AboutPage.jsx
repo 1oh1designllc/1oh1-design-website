@@ -66,6 +66,7 @@ const AboutPage = () => {
   return (
     <>
       <Helmet>
+        <link rel="canonical" href="https://1oh1designllc.com/about" />
         <title>About - 1OH1 Design LLC</title>
         <meta
           name="description"

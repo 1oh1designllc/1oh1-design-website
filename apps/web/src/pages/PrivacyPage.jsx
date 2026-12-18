@@ -14,6 +14,7 @@ const LAST_UPDATED = 'November 30, 2026';
 
 const PrivacyPage = () => (
   <LegalLayout
+    path="/privacy"
     title="Privacy Policy"
     description="What 1OH1 Design LLC collects, why, and how long it is kept."
     lastUpdated={LAST_UPDATED}

@@ -29,10 +29,11 @@ export const List = ({ children }) => (
   </ul>
 );
 
-const LegalLayout = ({ title, description, lastUpdated, children }) => (
+const LegalLayout = ({ title, description, path, lastUpdated, children }) => (
   <>
     <Helmet>
       <title>{title} - 1OH1 Design LLC</title>
+      <link rel="canonical" href={`https://1oh1designllc.com${path}`} />
       <meta name="description" content={description} />
     </Helmet>
 

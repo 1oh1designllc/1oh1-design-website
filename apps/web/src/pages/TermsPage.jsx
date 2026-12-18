@@ -19,6 +19,7 @@ const LAST_UPDATED = 'December 6, 2026';
 
 const TermsPage = () => (
   <LegalLayout
+    path="/terms"
     title="Terms of Use"
     description="The terms you agree to when you send a file to 1OH1 Design LLC or buy design work."
     lastUpdated={LAST_UPDATED}

@@ -34,6 +34,7 @@ const HomePage = () => {
   return (
     <>
       <Helmet>
+        <link rel="canonical" href="https://1oh1designllc.com/" />
         <title>1OH1 Design LLC - Print-Ready Graphic Design</title>
         <meta
           name="description"
