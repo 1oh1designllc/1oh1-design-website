@@ -26,6 +26,13 @@ const CaseStudy = ({ project }) => (
 
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
       <header className="flex flex-col gap-4">
+        {/* Only for work that is not out yet. Dashed so it reads as a state,
+            not one of the role chips below it. */}
+        {project.status && (
+          <p className="self-start m-0 text-xs font-bold uppercase tracking-widest px-3 py-1.5 border-2 border-dashed border-foreground">
+            {project.status}
+          </p>
+        )}
         <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
           {project.category}
         </p>
@@ -53,6 +60,9 @@ const CaseStudy = ({ project }) => (
             {project.link.label}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
+        )}
+        {!project.link && project.note && (
+          <p className="m-0 font-bold text-muted-foreground">{project.note}</p>
         )}
       </header>
 

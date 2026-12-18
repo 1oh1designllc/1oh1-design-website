@@ -152,6 +152,54 @@ const PortfolioPage = () => {
       ]
     },
     {
+      // In development: Jude's boxing app for coaches (formerly OZO PADS), not
+      // released yet. Tiles come from his PAD WRK logo files, his July welcome
+      // screen and the Dec 17 brand kit. The colors and the session screen are
+      // still proposals from that kit; swap them for final screens at launch,
+      // then drop `status`/`note` and add the store link.
+      id: 'pad-wrk',
+      title: 'PAD WRK',
+      category: 'App design · personal project',
+      status: 'In development',
+      description:
+        "A boxing app I'm designing and building for the coach holding the pads. It calls combos, runs rounds and keeps time from one screen, with a fighter roster and session plans. It isn't out yet; shown here are the brand kit, the research behind it and where the screens are headed.",
+      roles: ['App design', 'UI', 'Brand kit', 'Market research'],
+      link: null,
+      note: 'Not released yet',
+      images: [
+        {
+          src: asset('/work/pad-wrk/wordmark.webp'),
+          alt: 'PAD WRK wordmark, stacked in a squared sans',
+          caption: 'Wordmark'
+        },
+        {
+          src: asset('/work/pad-wrk/glove-icon.webp'),
+          alt: 'Line-drawn boxing glove icon',
+          caption: 'Glove icon'
+        },
+        {
+          src: asset('/work/pad-wrk/welcome-screen.webp'),
+          alt: "The app's welcome screen in the current build, listing combinations, hands-free sessions, fighter roster and session logs",
+          caption: 'Welcome screen, current build'
+        },
+        {
+          src: asset('/work/pad-wrk/session-screen-proposed.webp'),
+          alt: 'Proposed live session screen with a large round timer and red combo chips',
+          caption: 'Session screen, proposed'
+        },
+        {
+          src: asset('/work/pad-wrk/colors-type.webp'),
+          alt: 'Black, white and Corner Red #E10600 with a Barlow Condensed type sample',
+          caption: 'Colors and type, proposed'
+        },
+        {
+          src: asset('/work/pad-wrk/app-review.webp'),
+          alt: 'Cover of the app review: built for the person holding the pads, 7 similar apps studied, 8 changes ranked',
+          caption: 'App review and research'
+        }
+      ]
+    },
+    {
       // DRAFT — not on the live page until it has artwork. To finish it:
       // capture the six screens listed below from willitprint.io, save them to
       // public/work/will-it-print/ as WebP, fill `images`, and delete `draft`.
@@ -185,7 +233,7 @@ const PortfolioPage = () => {
         <title>Work - 1OH1 Design LLC</title>
         <meta
           name="description"
-          content="Design and print work from 1OH1 Design LLC, including the Project inMOTION logo and site refresh and the ONE ZERO ONE merch label."
+          content="Design and print work from 1OH1 Design LLC, including the Project inMOTION logo and site refresh, the ONE ZERO ONE merch label and the PAD WRK boxing app in development."
         />
       </Helmet>
 
@@ -202,7 +250,7 @@ const PortfolioPage = () => {
             >
               <h1 className="mb-4 text-foreground">Work</h1>
               <p className="text-lg text-muted-foreground">
-                Projects I built and shipped myself. For what a file fix looks like, the before and after examples are on the <Link to="/" className="underline decoration-2 underline-offset-4">home page</Link>.
+                Projects I built and shipped myself, plus one I'm building now. For what a file fix looks like, the before and after examples are on the <Link to="/" className="underline decoration-2 underline-offset-4">home page</Link>.
               </p>
             </motion.div>
 
