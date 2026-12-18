@@ -17,6 +17,50 @@ const PortfolioPage = () => {
   // resized and converted to WebP from his source PNGs.
   const projects = [
     {
+      // Client work. Project inMOTION agreed to its use in Jude's portfolio.
+      // The website tile is the first mockup of the site refresh Jude is
+      // designing for them; swap it for the finished home page when it ships.
+      id: 'project-inmotion',
+      title: 'PROJECT inMOTION',
+      category: 'Brand identity · client',
+      description:
+        'A vector logo for Project inMOTION in New York City, delivered in full-color, one-color and stand-alone versions. I also designed a refresh of their website; the first mockup is shown here.',
+      roles: ['Logo', 'Icon', 'Wordmark', 'Website refresh'],
+      link: { href: 'https://projectinmotionnyc.com', label: 'projectinmotionnyc.com' },
+      images: [
+        {
+          src: asset('/work/inmotion/logo-full.webp'),
+          alt: 'Project inMOTION logo: a navy figure mid-stride inside a teal brushstroke ring, with the name set around it',
+          caption: 'Full logo'
+        },
+        {
+          src: asset('/work/inmotion/icon.webp'),
+          alt: 'The navy figure inside the teal brushstroke ring, without the name',
+          caption: 'Icon'
+        },
+        {
+          src: asset('/work/inmotion/wordmark-stacked.webp'),
+          alt: 'PROJECT IN MOTION stacked in navy capitals, with teal arrows on the letter I',
+          caption: 'Stacked wordmark'
+        },
+        {
+          src: asset('/work/inmotion/logo-one-color.webp'),
+          alt: 'The full logo in black only',
+          caption: 'One-color version'
+        },
+        {
+          src: asset('/work/inmotion/palette.webp'),
+          alt: 'Two brand colors: navy #1F2F63 and teal #35B89A',
+          caption: 'Brand colors'
+        },
+        {
+          src: asset('/work/inmotion/site-refresh-home.webp'),
+          alt: 'Mockup of the refreshed Project inMOTION home page, with the headline Healing happens in motion over photos of the studio',
+          caption: 'Website refresh, home page mockup'
+        }
+      ]
+    },
+    {
       id: 'one-zero-one',
       title: 'ONE ZERO ONE',
       category: 'Brand and merch',
@@ -141,7 +185,7 @@ const PortfolioPage = () => {
         <title>Work - 1OH1 Design LLC</title>
         <meta
           name="description"
-          content="Design and print work from 1OH1 Design LLC, including the ONE ZERO ONE merch label and the Will It Print? file checker."
+          content="Design and print work from 1OH1 Design LLC, including the Project inMOTION logo and site refresh and the ONE ZERO ONE merch label."
         />
       </Helmet>
 
